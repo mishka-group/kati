@@ -86,8 +86,20 @@ defmodule Kati.Screens.MealLibrary do
   def load(socket) do
     socket
     |> Mob.Socket.assign(:page, page())
+    |> Mob.Socket.assign(:empty?, not stored?())
     |> Mob.Socket.assign(:filter, "All")
     |> Mob.Socket.assign(:query, "")
+  end
+
+  @doc "Whether this device holds any recipe of its own."
+  @spec stored?() :: boolean()
+  def stored?, do: stored() != []
+
+  # A recipe added from the empty page's door pops back here, and a popped-to
+  # screen never re-mounts (`Kati.Screens.Resume`): without this the kitchen
+  # still says *No recipes yet* over one that exists.
+  def handle_kati(:resumed, _payload, socket) do
+    {:noreply, Mob.Socket.assign(socket, page: page(), empty?: not stored?())}
   end
 
   @doc """
@@ -126,6 +138,11 @@ defmodule Kati.Screens.MealLibrary do
         }
     end
   end
+
+  @doc "Board 116 installed as assigns, for the frame comparison."
+  @spec drawn_state(map()) :: map()
+  def drawn_state(assigns),
+    do: assigns |> Map.put(:page, drawn_page()) |> Map.put(:empty?, false)
 
   @doc """
   The drawing's values, unconditionally — the fixture, not a fallback path.
@@ -332,6 +349,96 @@ defmodule Kati.Screens.MealLibrary do
 
   @doc false
   def content(assigns) do
+    if Map.get(assigns, :empty?, false) do
+      Kati.Screens.MealLibrary.empty_page()
+    else
+      Kati.Screens.MealLibrary.library_page(assigns)
+    end
+  end
+
+  @doc """
+  The page a device with no recipes draws.
+
+  The drawing — `24 MEALS · 6 WITHOUT A PHOTO` over six invented tiles — is
+  `drawn_page/0`'s, kept for the design comparison; what a reader with an
+  empty kitchen is told is that there is nothing here and how to add one,
+  which is #91's rule the same way it is on the Books shelf.
+  """
+  @spec empty_page() :: map()
+  def empty_page do
+    ~MOB"""
+    <Scroll>
+      <Column
+        fill_width={true}
+        padding_left={21}
+        padding_right={21}
+        padding_top={64}
+        padding_bottom={40}
+      >
+        {Kati.Screens.Goals.chrome()}
+        <Text
+          text={gettext("Meal library")}
+          text_size={28}
+          max_font_scale={1.6}
+          font_weight="bold"
+          text_align="start"
+          letter_spacing={Kati.Locale.tracking(-0.03)}
+          text_color={:on_surface}
+        />
+        <Spacer size={6} />
+        <Text
+          text={Kati.UI.eyebrow_label(gettext("MEALS"))}
+          font_family={Kati.Locale.mono_face()}
+          text_size={11.5}
+          text_color={Palette.muted()}
+          max_lines={1}
+        />
+        <Spacer size={18} />
+        <MishkaCard
+          background={Palette.card()}
+          corner_radius={20}
+          shadow={Kati.Theme.shadow_card_soft()}
+          padding={15}
+        >
+          {Kati.UI.symbol("menu_book", size: 26, color: Palette.muted())}
+          <Spacer size={12} />
+          <Text
+            text={gettext("No recipes yet")}
+            text_size={17}
+            font_weight="bold"
+            text_color={:on_surface}
+          />
+          <Spacer size={6} />
+          <Text
+            text={gettext("Add a meal once and it lives here, ready to plan into a week.")}
+            text_size={13}
+            line_height={Kati.Locale.leading(1.55)}
+            text_color={Palette.sub()}
+          />
+          <Spacer size={14} />
+          {Kati.Components.MishkaPill.pill(
+            id: "library_add_meal",
+            label: gettext("Add a meal"),
+            background: Palette.ink_fill(),
+            color: Palette.on_ink(),
+            corner_radius: 15,
+            height: 36,
+            padding_left: 16,
+            padding_right: 16,
+            text_size: 12.5,
+            font_weight: :semibold,
+            fill_width: true,
+            align: :center,
+            on_tap: {self(), :empty_add_meal}
+          )}
+        </MishkaCard>
+      </Column>
+    </Scroll>
+    """
+  end
+
+  @doc false
+  def library_page(assigns) do
     ~MOB"""
     <Scroll>
       <Column
@@ -797,6 +904,12 @@ defmodule Kati.Screens.MealLibrary do
   # editor on a new meal, which is the drawing's own fallback.
   @doc false
   def handle_tap(:add, socket),
+    do: {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.MealEdit)}
+
+  # The empty page's card: the same door, its own name — the `+` disc at the
+  # top already carries `:add`, and one tag on two nodes is a control no device
+  # test can address.
+  def handle_tap(:empty_add_meal, socket),
     do: {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.MealEdit)}
 
   def handle_tap(tag, socket) do

@@ -134,7 +134,7 @@ msgstr ""
 #: lib/kati/screens/calendar.ex:875
 #: lib/kati/screens/day.ex:547
 #: lib/kati/screens/library.ex:1382
-#: lib/kati/screens/meal_library.ex:278
+#: lib/kati/screens/meal_library.ex:295
 #: lib/kati/screens/meals_day.ex:565
 #: lib/kati/screens/money_day.ex:362
 #: lib/kati/screens/nutrition.ex:778
@@ -225,8 +225,10 @@ msgid "Book covers, editions and ISBNs."
 msgstr ""
 
 #: lib/kati/screens/anime_filter.ex:703
-#: lib/kati/screens/books.ex:105
-#: lib/kati/screens/books.ex:540
+#: lib/kati/screens/books.ex:131
+#: lib/kati/screens/books.ex:503
+#: lib/kati/screens/books.ex:673
+#: lib/kati/screens/books.ex:1222
 #: lib/kati/screens/home.ex:530
 #: lib/kati/screens/library.ex:1213
 #: lib/kati/screens/music.ex:682
@@ -247,13 +249,13 @@ msgstr ""
 #: lib/kati/meals/sample_today.ex:149
 #: lib/kati/meals/slot.ex:39
 #: lib/kati/screens/meal_edit.ex:537
-#: lib/kati/screens/meal_library.ex:279
+#: lib/kati/screens/meal_library.ex:296
 #, elixir-autogen, elixir-format
 msgid "Breakfast"
 msgstr ""
 
 #: lib/kati/meals/sample_plan.ex:146
-#: lib/kati/screens/meal_library.ex:286
+#: lib/kati/screens/meal_library.ex:303
 #, elixir-autogen, elixir-format
 msgid "Brunch"
 msgstr ""
@@ -324,7 +326,7 @@ msgstr ""
 #: lib/kati/health/sample.ex:215
 #: lib/kati/meals/sample_plan.ex:18
 #: lib/kati/meals/sample_today.ex:45
-#: lib/kati/screens/meal_reminders.ex:554
+#: lib/kati/screens/meal_reminders.ex:551
 #: lib/kati/screens/plan_import.ex:329
 #: lib/kati/screens/plan_share.ex:121
 #: lib/kati/screens/plans.ex:523
@@ -366,7 +368,7 @@ msgstr ""
 #: lib/kati/meals/sample_today.ex:181
 #: lib/kati/meals/slot.ex:41
 #: lib/kati/screens/meal_edit.ex:539
-#: lib/kati/screens/meal_library.ex:288
+#: lib/kati/screens/meal_library.ex:305
 #, elixir-autogen, elixir-format
 msgid "Dinner"
 msgstr ""
@@ -654,7 +656,7 @@ msgid "Kind"
 msgstr ""
 
 #: lib/kati/meals/sample_today.ex:104
-#: lib/kati/screens/books.ex:441
+#: lib/kati/screens/books.ex:478
 #: lib/kati/screens/film.ex:753
 #: lib/kati/screens/film.ex:955
 #: lib/kati/screens/film.ex:1154
@@ -696,7 +698,7 @@ msgstr ""
 #: lib/kati/meals/sample_today.ex:165
 #: lib/kati/meals/slot.ex:40
 #: lib/kati/screens/meal_edit.ex:538
-#: lib/kati/screens/meal_library.ex:287
+#: lib/kati/screens/meal_library.ex:304
 #: lib/kati/screens/search_result_states.ex:246
 #, elixir-autogen, elixir-format
 msgid "Lunch"
@@ -727,8 +729,8 @@ msgstr ""
 #: lib/kati/screens/pushed.ex:200
 #: lib/kati/screens/retired_tile.ex:292
 #: lib/kati/stats/share_sample.ex:34
-#: lib/kati/ui/meals_empty.ex:54
-#: lib/kati/ui/meals_empty.ex:62
+#: lib/kati/ui/meals_empty.ex:49
+#: lib/kati/ui/meals_empty.ex:57
 #, elixir-autogen, elixir-format
 msgid "Meals"
 msgstr ""
@@ -746,7 +748,7 @@ msgstr ""
 #: lib/kati/health/sample.ex:152
 #: lib/kati/meals/sample_plan.ex:166
 #: lib/kati/meals/sample_today.ex:182
-#: lib/kati/screens/meal_reminders.ex:603
+#: lib/kati/screens/meal_reminders.ex:600
 #: lib/kati/screens/meal_swap.ex:931
 #, elixir-autogen, elixir-format
 msgid "Miso salmon, greens, rice"
@@ -769,7 +771,7 @@ msgid "Money"
 msgstr ""
 
 #: lib/kati/screens/auto_detect_music.ex:229
-#: lib/kati/screens/books.ex:540
+#: lib/kati/screens/books.ex:673
 #: lib/kati/screens/home.ex:531
 #: lib/kati/screens/library.ex:1214
 #: lib/kati/screens/music.ex:682
@@ -1017,7 +1019,7 @@ msgstr ""
 #: lib/kati/notifications/inbox.ex:113
 #: lib/kati/screens/anime_filter.ex:329
 #: lib/kati/screens/anime_filter.ex:703
-#: lib/kati/screens/books.ex:540
+#: lib/kati/screens/books.ex:673
 #: lib/kati/screens/calendar.ex:262
 #: lib/kati/screens/calendar.ex:876
 #: lib/kati/screens/day.ex:548
@@ -1090,7 +1092,7 @@ msgstr ""
 #: lib/kati/meals/sample_today.ex:173
 #: lib/kati/meals/slot.ex:42
 #: lib/kati/screens/meal_edit.ex:540
-#: lib/kati/screens/meal_library.ex:289
+#: lib/kati/screens/meal_library.ex:306
 #, elixir-autogen, elixir-format
 msgid "Snack"
 msgstr ""
@@ -2105,8 +2107,8 @@ msgstr[1] ""
 #: lib/kati/meals/sample_today.ex:167
 #: lib/kati/meals/sample_today.ex:183
 #: lib/kati/screens/health.ex:319
-#: lib/kati/screens/meal_library.ex:248
-#: lib/kati/screens/meal_reminders.ex:604
+#: lib/kati/screens/meal_library.ex:265
+#: lib/kati/screens/meal_reminders.ex:601
 #: lib/kati/screens/meal_swap.ex:264
 #: lib/kati/screens/meal_swap.ex:266
 #: lib/kati/screens/meals_day.ex:245
@@ -2410,6 +2412,7 @@ msgid "August"
 msgstr ""
 
 #: lib/kati/money/sample.ex:122
+#: lib/kati/screens/books.ex:503
 #, elixir-autogen, elixir-format
 msgid "BOOKS"
 msgstr ""
@@ -2449,6 +2452,7 @@ msgstr ""
 
 #: lib/kati/money/sample.ex:124
 #: lib/kati/money/sample.ex:134
+#: lib/kati/screens/meal_library.ex:369
 #, elixir-autogen, elixir-format
 msgid "MEALS"
 msgstr ""
@@ -3464,7 +3468,7 @@ msgstr ""
 
 #: lib/kati/screens/book_detail.ex:1430
 #: lib/kati/screens/book_detail_dark.ex:531
-#: lib/kati/screens/books.ex:445
+#: lib/kati/screens/books.ex:482
 #: lib/kati/screens/log_progress.ex:212
 #: lib/kati/screens/log_progress_states.ex:132
 #, elixir-autogen, elixir-format
@@ -4124,7 +4128,7 @@ msgid "yesterday"
 msgstr ""
 
 #: lib/kati/books/sample.ex:68
-#: lib/kati/screens/books.ex:321
+#: lib/kati/screens/books.ex:358
 #: lib/kati/screens/notes.ex:269
 #, elixir-autogen, elixir-format
 msgid "%{n} book"
@@ -4133,7 +4137,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: lib/kati/books/sample.ex:69
-#: lib/kati/screens/books.ex:322
+#: lib/kati/screens/books.ex:359
 #, elixir-autogen, elixir-format
 msgid "%{n} reading"
 msgstr ""
@@ -4187,44 +4191,44 @@ msgstr ""
 msgid "to read"
 msgstr ""
 
-#: lib/kati/screens/books.ex:434
+#: lib/kati/screens/books.ex:471
 #, elixir-autogen, elixir-format
 msgid "Add the first one with +. Kati invents no cover and no page count — it keeps what you typed."
 msgstr ""
 
-#: lib/kati/screens/books.ex:424
+#: lib/kati/screens/books.ex:461
 #, elixir-autogen, elixir-format
 msgid "An empty shelf"
 msgstr ""
 
-#: lib/kati/screens/books.ex:428
+#: lib/kati/screens/books.ex:465
 #, elixir-autogen, elixir-format
 msgid "No books yet"
 msgstr ""
 
 #: lib/kati/books/sample.ex:107
-#: lib/kati/screens/books.ex:352
+#: lib/kati/screens/books.ex:389
 #, elixir-autogen, elixir-format
 msgctxt "shelf filter"
 msgid "All"
 msgstr ""
 
 #: lib/kati/books/sample.ex:109
-#: lib/kati/screens/books.ex:355
+#: lib/kati/screens/books.ex:392
 #, elixir-autogen, elixir-format
 msgctxt "shelf filter"
 msgid "Finished"
 msgstr ""
 
 #: lib/kati/books/sample.ex:108
-#: lib/kati/screens/books.ex:353
+#: lib/kati/screens/books.ex:390
 #, elixir-autogen, elixir-format
 msgctxt "shelf filter"
 msgid "Reading"
 msgstr ""
 
 #: lib/kati/books/sample.ex:110
-#: lib/kati/screens/books.ex:356
+#: lib/kati/screens/books.ex:393
 #, elixir-autogen, elixir-format
 msgctxt "shelf filter"
 msgid "To read"
@@ -4730,7 +4734,7 @@ msgctxt "search scope"
 msgid "Screen"
 msgstr ""
 
-#: lib/kati/screens/search.ex:2911
+#: lib/kati/screens/search.ex:2917
 #, elixir-autogen, elixir-format
 msgid "Recent"
 msgstr ""
@@ -7947,7 +7951,7 @@ msgstr ""
 msgid "%{amount} est."
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:613
+#: lib/kati/screens/meal_reminders.ex:610
 #, elixir-autogen, elixir-format
 msgid "%{from} – %{to} · nothing fires"
 msgstr ""
@@ -7977,7 +7981,7 @@ msgstr ""
 msgid "%{line} · you pay for this"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:586
+#: lib/kati/screens/meal_reminders.ex:583
 #, elixir-autogen, elixir-format
 msgid "%{minutes} MIN BEFORE · %{times} TIMES A DAY"
 msgstr ""
@@ -8021,7 +8025,7 @@ msgstr[1] ""
 #: lib/kati/calendar/sample_meal_day.ex:254
 #: lib/kati/meals/sample_library.ex:167
 #: lib/kati/screens/day.ex:1479
-#: lib/kati/screens/meal_library.ex:389
+#: lib/kati/screens/meal_library.ex:496
 #: lib/kati/screens/meals_day.ex:173
 #: lib/kati/screens/search_result_states.ex:254
 #: lib/kati/screens/shopping.ex:527
@@ -8189,7 +8193,7 @@ msgstr ""
 msgid "Could not look just now"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:581
+#: lib/kati/screens/meal_reminders.ex:578
 #, elixir-autogen, elixir-format
 msgid "Cross-checked with the shopping list"
 msgstr ""
@@ -8199,7 +8203,7 @@ msgstr ""
 msgid "Delete event"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:595
+#: lib/kati/screens/meal_reminders.ex:592
 #, elixir-autogen, elixir-format
 msgid "Dinner in %{minutes} minutes"
 msgstr ""
@@ -8209,7 +8213,7 @@ msgstr ""
 msgid "Do you watch anime?"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:559
+#: lib/kati/screens/meal_reminders.ex:556
 #, elixir-autogen, elixir-format
 msgid "EVERY DAY AT %{time}"
 msgstr ""
@@ -8225,7 +8229,7 @@ msgstr ""
 msgid "Edit event"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:556
+#: lib/kati/screens/meal_reminders.ex:553
 #: lib/kati/screens/plan_import.ex:923
 #, elixir-autogen, elixir-format
 msgid "Evening preview"
@@ -8246,7 +8250,7 @@ msgstr ""
 msgid "Film is the default"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:578
+#: lib/kati/screens/meal_reminders.ex:575
 #, elixir-autogen, elixir-format
 msgid "Flag missing ingredients"
 msgstr ""
@@ -8266,7 +8270,7 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:631
+#: lib/kati/screens/meal_reminders.ex:628
 #, elixir-autogen, elixir-format
 msgid "Home card only, like the release watcher"
 msgstr ""
@@ -8313,7 +8317,7 @@ msgstr ""
 msgid "Leaving-soon warnings need at least one subscribed service — there is nothing to count down from."
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:574
+#: lib/kati/screens/meal_reminders.ex:571
 #, elixir-autogen, elixir-format
 msgid "List what needs prep"
 msgstr ""
@@ -8339,7 +8343,7 @@ msgstr ""
 msgid "Matches emphasise by weight"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:638
+#: lib/kati/screens/meal_reminders.ex:635
 #, elixir-autogen, elixir-format
 msgid "Meals are the one section allowed to push by default — a reminder that arrives after dinner is worthless. Every other section stays quiet unless you ask."
 msgstr ""
@@ -8354,7 +8358,7 @@ msgstr ""
 msgid "Next %{day} · keeps this week intact"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:621
+#: lib/kati/screens/meal_reminders.ex:618
 #, elixir-autogen, elixir-format
 msgid "No nudge during a calendar event"
 msgstr ""
@@ -8379,12 +8383,12 @@ msgstr ""
 msgid "Onboarding — a sub-choice under %{tile}, not a seventh tile"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:576
+#: lib/kati/screens/meal_reminders.ex:573
 #, elixir-autogen, elixir-format
 msgid "Only meals with an overnight step"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:628
+#: lib/kati/screens/meal_reminders.ex:625
 #, elixir-autogen, elixir-format
 msgid "Or keep it silent"
 msgstr ""
@@ -8440,8 +8444,8 @@ msgstr ""
 msgid "Recent keeps the last %{n}"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:170
-#: lib/kati/screens/meal_reminders.ex:200
+#: lib/kati/screens/meal_reminders.ex:167
+#: lib/kati/screens/meal_reminders.ex:197
 #: lib/kati/screens/plan_import.ex:876
 #, elixir-autogen, elixir-format
 msgid "Reminders"
@@ -8468,22 +8472,22 @@ msgstr ""
 msgid "Shopping"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:619
+#: lib/kati/screens/meal_reminders.ex:616
 #, elixir-autogen, elixir-format
 msgid "Skip when busy"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:572
+#: lib/kati/screens/meal_reminders.ex:569
 #, elixir-autogen, elixir-format
 msgid "Soak the oats tonight and move the chicken to the fridge."
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:626
+#: lib/kati/screens/meal_reminders.ex:623
 #, elixir-autogen, elixir-format
 msgid "Stays quiet for the rest of the day"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:623
+#: lib/kati/screens/meal_reminders.ex:620
 #, elixir-autogen, elixir-format
 msgid "Stop after %{n} skips"
 msgstr ""
@@ -8513,7 +8517,7 @@ msgstr ""
 msgid "TMDB’s Animation + Japanese origin"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:608
+#: lib/kati/screens/meal_reminders.ex:605
 #, elixir-autogen, elixir-format
 msgid "Tap it to open tonight's meal — Kati cannot put buttons on a notification"
 msgstr ""
@@ -8558,7 +8562,7 @@ msgstr ""
 msgid "Timezone"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:565
+#: lib/kati/screens/meal_reminders.ex:562
 #, elixir-autogen, elixir-format
 msgid "Tomorrow: %{meals} meals, %{prep} need prep"
 msgstr ""
@@ -8923,13 +8927,13 @@ msgid "Active"
 msgstr ""
 
 #: lib/kati/screens/inbox_notifications.ex:600
-#: lib/kati/screens/meal_reminders.ex:203
+#: lib/kati/screens/meal_reminders.ex:200
 #, elixir-autogen, elixir-format
 msgctxt "eyebrow"
 msgid "Manners"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:203
+#: lib/kati/screens/meal_reminders.ex:200
 #, elixir-autogen, elixir-format
 msgctxt "eyebrow"
 msgid "On the day"
@@ -8947,7 +8951,7 @@ msgctxt "eyebrow"
 msgid "Switching"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:203
+#: lib/kati/screens/meal_reminders.ex:200
 #, elixir-autogen, elixir-format
 msgctxt "eyebrow"
 msgid "The day before"
@@ -9140,7 +9144,7 @@ msgctxt "the anime callout’s bolded word"
 msgid "type"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:562
+#: lib/kati/screens/meal_reminders.ex:559
 #, elixir-autogen, elixir-format
 msgctxt "the clock on a notification that has just arrived"
 msgid "NOW"
@@ -9159,7 +9163,7 @@ msgctxt "the device has no network"
 msgid "Offline"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:610
+#: lib/kati/screens/meal_reminders.ex:607
 #, elixir-autogen, elixir-format
 msgctxt "the meal reminder's quiet-hours row"
 msgid "Quiet hours"
@@ -9196,7 +9200,7 @@ msgctxt "the safe answer to the wipe confirmation"
 msgid "Keep them"
 msgstr ""
 
-#: lib/kati/screens/meal_reminders.ex:583
+#: lib/kati/screens/meal_reminders.ex:580
 #, elixir-autogen, elixir-format
 msgctxt "the title of the per-meal warning"
 msgid "At each meal"
@@ -10506,7 +10510,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: lib/kati/meals/sample_library.ex:168
-#: lib/kati/screens/meal_library.ex:390
+#: lib/kati/screens/meal_library.ex:497
 #, elixir-autogen, elixir-format
 msgid "%{n} without a photo"
 msgstr ""
@@ -10533,12 +10537,12 @@ msgstr ""
 msgid "A disabled segment has no precedent in the 62, so: paper track, %{hex} label with a hairline strike, no thumb. The undo pill surfaces on both 20 and 66."
 msgstr ""
 
-#: lib/kati/screens/meal_library.ex:768
+#: lib/kati/screens/meal_library.ex:875
 #, elixir-autogen, elixir-format
 msgid "A grid, not a list — a meal is recognised by its photo faster than by its name, and the no-photo tile is deliberately the same size so the grid never goes ragged. APPROX marks a total built from partial ingredient data."
 msgstr ""
 
-#: lib/kati/screens/meal_library.ex:739
+#: lib/kati/screens/meal_library.ex:846
 #, elixir-autogen, elixir-format
 msgid "APPROX"
 msgstr ""
@@ -10654,13 +10658,14 @@ msgid_plural "Logged %{n} pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/kati/screens/meal_library.ex:335
+#: lib/kati/screens/meal_library.ex:369
+#: lib/kati/screens/meal_library.ex:442
 #: lib/kati/screens/meal_library_empty.ex:244
 #, elixir-autogen, elixir-format
 msgid "Meal library"
 msgstr ""
 
-#: lib/kati/screens/meal_library.ex:679
+#: lib/kati/screens/meal_library.ex:786
 #, elixir-autogen, elixir-format
 msgid "Meal photo"
 msgstr ""
@@ -10721,7 +10726,7 @@ msgstr ""
 msgid "STOPPED AT p. %{at} / %{of} · %{pct}"
 msgstr ""
 
-#: lib/kati/screens/meal_library.ex:428
+#: lib/kati/screens/meal_library.ex:535
 #, elixir-autogen, elixir-format
 msgid "Search your meals"
 msgstr ""
@@ -17459,6 +17464,7 @@ msgstr ""
 msgid "Add a book by hand"
 msgstr ""
 
+#: lib/kati/screens/meal_library.ex:371
 #: lib/kati/screens/meals_today.ex:137
 #: lib/kati/screens/search.ex:1553
 #, elixir-autogen, elixir-format
@@ -17837,7 +17843,7 @@ msgstr ""
 msgid "Kati counts meals against this plan. Import a plan instead if you already have one."
 msgstr ""
 
-#: lib/kati/ui/meals_empty.ex:68
+#: lib/kati/ui/meals_empty.ex:62
 #, elixir-autogen, elixir-format
 msgid "Kati counts meals from a plan. Start one with its daily target, and today, the week and the shopping list fill in from it."
 msgstr ""
@@ -17887,7 +17893,7 @@ msgstr ""
 msgid "No notes yet"
 msgstr ""
 
-#: lib/kati/ui/meals_empty.ex:68
+#: lib/kati/ui/meals_empty.ex:62
 #, elixir-autogen, elixir-format
 msgid "No plan yet"
 msgstr ""
@@ -17958,7 +17964,7 @@ msgid "Shortcuts"
 msgstr ""
 
 #: lib/kati/screens/new_plan.ex:45
-#: lib/kati/ui/meals_empty.ex:68
+#: lib/kati/ui/meals_empty.ex:62
 #, elixir-autogen, elixir-format
 msgid "Start a plan"
 msgstr ""
@@ -18018,11 +18024,6 @@ msgstr ""
 #: lib/kati/screens/calendars.ex:177
 #, elixir-autogen, elixir-format
 msgid "last sync %{when}"
-msgstr ""
-
-#: lib/kati/ui/meals_empty.ex:68
-#, elixir-autogen, elixir-format
-msgid "or import one you already have"
 msgstr ""
 
 #: lib/kati/health/sleep_night.ex:65
@@ -18085,12 +18086,12 @@ msgstr ""
 msgid "Books, authors, page counts, covers"
 msgstr ""
 
-#: lib/kati/screens/search.ex:2366
+#: lib/kati/screens/search.ex:2372
 #, elixir-autogen, elixir-format
 msgid "MusicBrainz could not be reached."
 msgstr ""
 
-#: lib/kati/screens/search.ex:2365
+#: lib/kati/screens/search.ex:2369
 #, elixir-autogen, elixir-format
 msgid "MusicBrainz is busy — try again in a moment."
 msgstr ""
@@ -18098,4 +18099,24 @@ msgstr ""
 #: lib/kati/screens/search.ex:1541
 #, elixir-autogen, elixir-format
 msgid "Search Open Library above, or add one by hand with its title and author."
+msgstr ""
+
+#: lib/kati/screens/meal_library.ex:369
+#, elixir-autogen, elixir-format
+msgid "Add a meal once and it lives here, ready to plan into a week."
+msgstr ""
+
+#: lib/kati/screens/books.ex:503
+#, elixir-autogen, elixir-format
+msgid "Find a book"
+msgstr ""
+
+#: lib/kati/screens/meal_library.ex:369
+#, elixir-autogen, elixir-format
+msgid "No recipes yet"
+msgstr ""
+
+#: lib/kati/screens/books.ex:503
+#, elixir-autogen, elixir-format
+msgid "or add one by hand"
 msgstr ""

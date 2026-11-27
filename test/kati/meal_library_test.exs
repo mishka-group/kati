@@ -150,7 +150,12 @@ defmodule Kati.MealLibraryTest do
       # and the reason `page/0` exists. Driven through the screen's own filter
       # tap, which is the redraw a user can actually cause.
       view = mount_screen(MealLibrary)
-      assert length(assigns(view).page.meals) == 6, "expected the drawing's six"
+      # An empty kitchen is its own page now, so the count is taken once there
+      # is one recipe to count — added before the mount, which is what a reader
+      # with a library has.
+      a_recipe!(%{title: "First", slot_name: "Dinner"})
+      view = mount_screen(MealLibrary)
+      assert length(assigns(view).page.meals) == 1
 
       a_recipe!(%{title: "Landed later", slot_name: "Dinner"})
 
@@ -218,8 +223,12 @@ defmodule Kati.MealLibraryTest do
       assert MealLibrary.page().subtitle == "24 MEALS · 6 WITHOUT A PHOTO"
       assert Map.new(MealLibrary.page().chips)["All"] == "24"
 
+      # And the DEVICE is not held to that board: an empty kitchen draws the
+      # honest card — the title, what is missing, and the door to the editor —
+      # instead of six invented meals under a count of 24.
       tree = tree(mount_screen(MealLibrary))
-      assert find(tree, :text, text: "24 MEALS · 6 WITHOUT A PHOTO") != nil
+      assert find(tree, :text, text: "No recipes yet") != nil
+      assert find(tree, :text, text: "24 MEALS · 6 WITHOUT A PHOTO") == nil
     end
   end
 

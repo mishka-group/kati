@@ -87,7 +87,33 @@ defmodule Kati.Screens.Books do
   # it back to resolve a tapped tile to its row — see `open_book/2` — and a
   # second query at tap time could answer with a shelf that had moved under the
   # tile the person actually pressed.
-  def load(socket), do: Mob.Socket.assign(socket, filter: :all, page: page())
+  def load(socket) do
+    # Whether the shelf is empty, asked of the store rather than of `page/0`:
+    # with nothing shelved `page/0` answers the DRAWING, which carries six
+    # books, so a page that branched on `page.books` would never see the empty
+    # shelf at all. `empty?` is what lets `content/1` draw the honest card
+    # instead of a shelf of books nobody owns (#91, as Health's tiles did).
+    Mob.Socket.assign(socket, filter: :all, page: page(), empty?: not shelved?())
+  end
+
+  # A book added from the empty page's doors pops back here; a popped-to
+  # screen never re-mounts (`Kati.Screens.Resume`).
+  @impl true
+  def handle_kati(:resumed, _payload, socket) do
+    {:noreply, Mob.Socket.assign(socket, page: page(), empty?: not shelved?())}
+  end
+
+  @doc "Whether this device holds any book of its own."
+  @spec shelved?() :: boolean()
+  def shelved? do
+    case Ash.read(Book, action: :shelf) do
+      {:ok, []} -> false
+      {:ok, _books} -> true
+      _other -> false
+    end
+  rescue
+    _error -> false
+  end
 
   @doc """
   What the `+` opens from the Books shelf.
@@ -128,6 +154,17 @@ defmodule Kati.Screens.Books do
         }
     end
   end
+
+  @doc """
+  Board 20 installed as assigns, for the frame comparison.
+
+  The screen now draws an honest empty page when nothing is shelved, so the
+  board is compared through this — the same move `Kati.Screens.Health`'s
+  `drawn_state/1` makes.
+  """
+  @spec drawn_state(map()) :: map()
+  def drawn_state(assigns),
+    do: assigns |> Map.put(:page, drawn_page()) |> Map.put(:empty?, false)
 
   @doc """
   The drawing's values, unconditionally — the fixture, not a fallback path.
@@ -446,6 +483,102 @@ defmodule Kati.Screens.Books do
 
   @doc false
   def content(assigns) do
+    if Map.get(assigns, :empty?, false) do
+      Kati.Screens.Books.empty_page()
+    else
+      Kati.Screens.Books.shelf_page(assigns)
+    end
+  end
+
+  @doc """
+  The page a device with no books draws: the shelf's own title and the two
+  doors that put a book on it.
+
+  The drawing is kept as `drawn_page/0`, which is what the design comparison
+  reads, so the board is still checked against the screen — it is just not what
+  a reader with an empty phone is told they own.
+  """
+  @spec empty_page() :: map()
+  def empty_page do
+    ~MOB"""
+    <Scroll>
+      <Column
+        fill_width={true}
+        padding_left={21}
+        padding_right={21}
+        padding_top={64}
+        padding_bottom={132}
+      >
+        <Text
+          text={gettext("Books")}
+          text_size={28}
+          max_font_scale={1.6}
+          font_weight="bold"
+          text_align="start"
+          letter_spacing={Kati.Locale.tracking(-0.03)}
+          text_color={:on_surface}
+        />
+        <Spacer size={5} />
+        <Text
+          text={Kati.UI.eyebrow_label(gettext("BOOKS"))}
+          font_family={Kati.Locale.mono_face()}
+          text_size={11}
+          text_color={Palette.muted()}
+          max_lines={1}
+        />
+        <Spacer size={18} />
+        <MishkaCard
+          background={Palette.card()}
+          corner_radius={20}
+          shadow={Kati.Theme.shadow_card_soft()}
+          padding={15}
+        >
+          {Kati.UI.symbol("menu_book", size: 26, color: Palette.muted())}
+          <Spacer size={12} />
+          <Text
+            text={Kati.Screens.Books.empty_title()}
+            text_size={17}
+            font_weight="bold"
+            text_color={:on_surface}
+          />
+          <Spacer size={6} />
+          <Text
+            text={Kati.Screens.Books.empty_body()}
+            text_size={13}
+            line_height={Kati.Locale.leading(1.55)}
+            text_color={Palette.sub()}
+          />
+          <Spacer size={14} />
+          {Kati.Screens.Books.empty_pill(gettext("Find a book"), :find_books, Palette.ink_fill(), Palette.on_ink())}
+          <Spacer size={10} />
+          {Kati.Screens.Books.empty_pill(gettext("or add one by hand"), :add_book_by_hand, nil, Palette.sub())}
+        </MishkaCard>
+      </Column>
+    </Scroll>
+    """
+  end
+
+  @doc false
+  def empty_pill(label, tag, background, colour) do
+    Kati.Components.MishkaPill.pill(
+      id: Atom.to_string(tag),
+      label: label,
+      background: background || :none,
+      color: colour,
+      corner_radius: 15,
+      height: 36,
+      padding_left: 16,
+      padding_right: 16,
+      text_size: 12.5,
+      font_weight: :semibold,
+      fill_width: true,
+      align: :center,
+      on_tap: {self(), tag}
+    )
+  end
+
+  @doc false
+  def shelf_page(assigns) do
     filter = assigns.filter
     page = assigns.page
 
@@ -1080,6 +1213,18 @@ defmodule Kati.Screens.Books do
   # this file is the other half of the pair they describe. With nothing shelved
   # the hero is still that map and the push is still `%{}` — which is why the
   # door moves from one inventory to the other rather than off both.
+  def handle_tap(:find_books, socket),
+    do:
+      {:noreply,
+       Mob.Socket.push_screen(socket, Kati.Screens.Search, %{
+         query: "",
+         scope: :books,
+         back: gettext("Books")
+       })}
+
+  def handle_tap(:add_book_by_hand, socket),
+    do: {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.AddByHandBook)}
+
   def handle_tap(:log_progress, socket),
     do:
       {:noreply,

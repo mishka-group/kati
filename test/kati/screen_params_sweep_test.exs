@@ -247,11 +247,6 @@ defmodule Kati.ScreenParamsSweepTest do
     # — conflicts, a merge and the page it was drawn as — which is the right
     # arrival for a reader who has never imported anything. Same reason as the
     # row above, from a different door.
-    {Kati.Screens.MealsToday, :open_plan_import, Kati.Screens.PlanImport},
-    {Kati.Screens.MealPlan, :open_plan_import, Kati.Screens.PlanImport},
-    {Kati.Screens.Nutrition, :open_plan_import, Kati.Screens.PlanImport},
-    {Kati.Screens.Shopping, :open_plan_import, Kati.Screens.PlanImport},
-    {Kati.Screens.MealReminders, :open_plan_import, Kati.Screens.PlanImport},
     # Board 260's ink action, and it hands nothing for the same reason screen
     # 03's empty card does one line up: the sheet's argument is a QUERY, and an
     # empty inbox has no word to search for. It is an invitation to type rather
@@ -352,7 +347,10 @@ defmodule Kati.ScreenParamsSweepTest do
     # pushes `Kati.Screens.MealEdit.params_for(meal)`, which is the fix for
     # exactly the defect its own comment describes: *tap the third meal, edit
     # the first*.
-    {Kati.Screens.MealLibrary, :add, Kati.Screens.MealEdit}
+    {Kati.Screens.MealLibrary, :add, Kati.Screens.MealEdit},
+    # The empty card's door adds a NEW meal, exactly as the `+` disc does:
+    # there is no row to name.
+    {Kati.Screens.MealLibrary, :empty_add_meal, Kati.Screens.MealEdit}
 
     # ── Screen 43's `Swap`, ON THE DRAWN DAY, which is the only day this
     # sweep sees. Bare because the board has no slot, not because the screen
@@ -464,12 +462,6 @@ defmodule Kati.ScreenParamsSweepTest do
     # this door names has no id because there is no row — there is a picture.
     {Kati.Screens.ImportSources, :source_goodreads, Kati.Screens.ImportRecognised},
     {Kati.Screens.ImportSources, :source_storygraph, Kati.Screens.ImportRecognised},
-    {Kati.Screens.MealLibrary, :open_meal_0, Kati.Screens.MealEdit},
-    {Kati.Screens.MealLibrary, :open_meal_1, Kati.Screens.MealEdit},
-    {Kati.Screens.MealLibrary, :open_meal_2, Kati.Screens.MealEdit},
-    {Kati.Screens.MealLibrary, :open_meal_3, Kati.Screens.MealEdit},
-    {Kati.Screens.MealLibrary, :open_meal_4, Kati.Screens.MealEdit},
-    {Kati.Screens.MealLibrary, :open_meal_5, Kati.Screens.MealEdit},
 
     # ── Screen 43's timeline cards are no longer listed.
     #
@@ -571,7 +563,6 @@ defmodule Kati.ScreenParamsSweepTest do
     # it are that same pill's four other doors.
     {Kati.Screens.BookDetail, :log_progress, Kati.Screens.LogProgress},
     {Kati.Screens.BookDetailDark, :log_progress, Kati.Screens.LogProgress},
-    {Kati.Screens.Books, :log_progress, Kati.Screens.LogProgress},
     # Screen 176's ثبت پیشرفت pill — screen 20's, one script over. It arrives
     # on this list rather than in `@bare_pushes` for the reason the paragraph
     # above gives about screen 20: `books_fa.ex` names its subject and hands it
@@ -603,13 +594,6 @@ defmodule Kati.ScreenParamsSweepTest do
     # built at render time from each row's identity — `books.ex`'s `book_tag/1`
     # — and a shelved row's tag is its uuid. These six are the drawing's seeds,
     # which is what the sweep renders and what it will keep rendering.
-    {Kati.Screens.Books, :open_book, Kati.Screens.BookDetail},
-    {Kati.Screens.Books, :open_book_bookaa1, Kati.Screens.BookDetail},
-    {Kati.Screens.Books, :open_book_bookbb2, Kati.Screens.BookDetail},
-    {Kati.Screens.Books, :open_book_bookcc3, Kati.Screens.BookDetail},
-    {Kati.Screens.Books, :open_book_bookdd4, Kati.Screens.BookDetail},
-    {Kati.Screens.Books, :open_book_bookee5, Kati.Screens.BookDetail},
-    {Kati.Screens.Books, :open_book_bookff6, Kati.Screens.BookDetail},
     #
     # Board 176's six were a second block here — the Persian mirror of the one
     # above, with its own module and its own six entries. mishka-group/kati#103

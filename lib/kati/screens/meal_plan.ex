@@ -925,9 +925,6 @@ defmodule Kati.Screens.MealPlan do
   def handle_tap(:start_plan, socket),
     do: {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.NewPlan)}
 
-  def handle_tap(:open_plan_import, socket),
-    do: {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.PlanImport)}
-
   def handle_tap(:edit_plan, socket),
     do: {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.Plans)}
 

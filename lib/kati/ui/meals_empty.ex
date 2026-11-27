@@ -30,15 +30,10 @@ defmodule Kati.UI.MealsEmpty do
   alias Kati.UI
 
   @tag :start_plan
-  @import_tag :open_plan_import
 
   @doc "The tag the primary button sends, and the one every host maps to the plan form."
   @spec tag() :: atom()
   def tag, do: @tag
-
-  @doc "The tag of the secondary link, which every host maps to the importer."
-  @spec import_tag() :: atom()
-  def import_tag, do: @import_tag
 
   @doc """
   The card.
@@ -61,8 +56,7 @@ defmodule Kati.UI.MealsEmpty do
           # and the card says what is missing.
           Kati.UI.eyebrow_label(gettext("Meals"))
         ),
-      tap: {self(), @tag},
-      import_tap: {self(), @import_tag}
+      tap: {self(), @tag}
     }
 
     ~MOB"""
@@ -130,16 +124,6 @@ defmodule Kati.UI.MealsEmpty do
             text_size={14}
             font_weight="semibold"
             text_color={Palette.paper()}
-            text_align="center"
-            fill_width={true}
-          />
-        </Row>
-        <Spacer size={10} />
-        <Row fill_width={true} align="center" on_tap={@import_tap}>
-          <Text
-            text={gettext("or import one you already have")}
-            text_size={12.5}
-            text_color={Palette.sub()}
             text_align="center"
             fill_width={true}
           />

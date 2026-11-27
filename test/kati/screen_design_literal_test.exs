@@ -1998,6 +1998,11 @@ defmodule Kati.ScreenDesignLiteralTest do
       # 42 counts the day from `Kati.Meals` now; with no plan it answers an
       # empty day. The board is installed here so the frame is still compared.
       {"42", Kati.Screens.Health, &Kati.Screens.Health.drawn_state/1},
+      # 20, 176 and 116 draw honest empty pages when nothing is stored; their
+      # boards are installed here so the frames are still compared.
+      {"20", Kati.Screens.Books, &Kati.Screens.Books.drawn_state/1},
+      {"176", Kati.Screens.Books, &Kati.Screens.Books.drawn_state/1},
+      {"116", Kati.Screens.MealLibrary, &Kati.Screens.MealLibrary.drawn_state/1},
       # 104 draws screen 105 when nothing is stored; the board is installed
       # here so the frame is still compared.
       {"104", Kati.Screens.Goals, &Kati.Screens.Goals.drawn_state/1},

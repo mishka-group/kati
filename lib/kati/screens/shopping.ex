@@ -1002,7 +1002,6 @@ defmodule Kati.Screens.Shopping do
   def handle_tap(tag, socket) when is_atom(tag) do
     case Atom.to_string(tag) do
       "tick_" <> id -> {:noreply, Kati.Screens.Shopping.toggle(socket, id)}
-      "open_plan_import" -> {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.PlanImport)}
       "start_plan" -> {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.NewPlan)}
       _other -> {:noreply, socket}
     end

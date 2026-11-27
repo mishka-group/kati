@@ -34,8 +34,11 @@ defmodule Kati.Media.MusicBrainz do
   @host "https://musicbrainz.org"
   @dns_host "musicbrainz.org"
 
-  # MusicBrainz's own rule: a client identifies itself with a reachable URL.
-  @agent "Kati/1.0 (https://github.com/mishka-group/kati)"
+  # MusicBrainz's own rule: a client identifies itself. Its edge answers a
+  # user-agent carrying a `github.com` URL with **503**, and a bare name with
+  # 200 — found by asking the API from the phone and from the Mac with the
+  # same six headers and only the agent changed.
+  @agent "Kati/1.0 (mishka-group)"
 
   @doc "Whether MusicBrainz can be asked at all. It needs no key, so always."
   @spec usable?() :: boolean()

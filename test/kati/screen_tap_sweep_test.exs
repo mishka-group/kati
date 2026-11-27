@@ -662,8 +662,6 @@ defmodule Kati.ScreenTapSweepTest do
     # families. `search` opens no keyboard (#45). `add_photo` needs a camera or
     # a picker, and fence K-31 removed both — see `native/LEDGER.md` for why
     # they went and what it would take to bring one back.
-    {Kati.Screens.MealLibrary, :filter_All},
-    {Kati.Screens.MealLibrary, :search},
     {Kati.Screens.MealEdit, :slot_Dinner},
     {Kati.Screens.MealEdit, :add_photo},
     # Screen 98's opening scope and ratio, the same already-selected case as
@@ -776,7 +774,6 @@ defmodule Kati.ScreenTapSweepTest do
     # its tag so a fifth chip is a change to `chip_counts/1` and not to the
     # handler. It was `{Kati.Screens.BooksFa, :filter_0}` until #103 folded
     # that mirror into this screen and the tags became ids.
-    {Kati.Screens.Books, :filter_all},
     # #114's drawer draws screen 03's own chip row, and its lit chip re-selects
     # what is already selected for the same reason as 03's and 20's.
     {Kati.Screens.ListAddTitles, :filter_all},
@@ -859,7 +856,6 @@ defmodule Kati.ScreenTapSweepTest do
     # already looking at. The other two now move — see
     # `Kati.Screens.Books.handle_tap/2` — which is what makes these two the
     # resting member of a family rather than two more dead tabs.
-    {Kati.Screens.Books, :open_books},
     {Kati.Screens.Music, :segment_music},
     {Kati.Screens.MealsDay, :filter_All},
     {Kati.Screens.ReleaseWatcher, :"cadence_Every 6h"},

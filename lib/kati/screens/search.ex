@@ -2362,8 +2362,14 @@ defmodule Kati.Screens.Search do
     if hits == [] and Map.get(results, :music_error) do
       line =
         case Map.get(results, :music_error) do
-          :rate_limited -> gettext("MusicBrainz is busy — try again in a moment.")
-          _other -> gettext("MusicBrainz could not be reached.")
+          # 503 is what MusicBrainz's edge answers a client over its one
+          # request a second — and it words it *"the MusicBrainz web server is
+          # currently busy"*, which is exactly what the reader should be told.
+          reason when reason in [:rate_limited, {:http, 429}, {:http, 503}] ->
+            gettext("MusicBrainz is busy — try again in a moment.")
+
+          _other ->
+            gettext("MusicBrainz could not be reached.")
         end
 
       assigns = %{line: line}

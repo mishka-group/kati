@@ -1271,7 +1271,6 @@ defmodule Kati.Screens.Nutrition do
   def handle_tap(tag, socket) do
     case Atom.to_string(tag) do
       "period_" <> key -> {:noreply, Mob.Socket.assign(socket, :period, key)}
-      "open_plan_import" -> {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.PlanImport)}
       "start_plan" -> {:noreply, Mob.Socket.push_screen(socket, Kati.Screens.NewPlan)}
       _ -> {:noreply, socket}
     end

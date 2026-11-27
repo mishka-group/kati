@@ -737,6 +737,17 @@ defmodule Kati.ScreenEmptyDatabaseTest do
     # 51 writes two columns on the active plan; with no plan it draws the
     # import card. The board is installed by `ScreenDesignLiteralTest`.
     "51" => [],
+    # 20 and 176 → no board either: with nothing shelved both draw the honest
+    # empty page — the title, and the two doors that put a book on the shelf —
+    # instead of board 20's 64 invented books and *The Salt Almanac*. The
+    # boards are installed by `ScreenDesignLiteralTest` through the screen's
+    # own `drawn_page/0`.
+    "20" => [],
+    "176" => [],
+    # 116 → no board either, for the same reason: an empty kitchen draws *No
+    # recipes yet* and the door to the editor, not the drawing's 24 invented
+    # meals. The board is installed by `ScreenDesignLiteralTest`.
+    "116" => [],
     # 104 → no board either: with nothing stored it draws screen 105 — *No
     # goals. Kati will still count everything* — instead of *38 / 52* and a pace
     # sentence for goals nobody set. The board is installed by
@@ -1374,6 +1385,14 @@ defmodule Kati.ScreenEmptyDatabaseTest do
     # the hero's label and dash, the Recurring eyebrow and the one sentence
     # that offers My services. No months, no subscriptions, no suggestion —
     # they all belong to somebody else.
+    # 20 and 176 with nothing shelved: the page's chrome and title, the mono
+    # line, and the empty card's glyph, title, sentence and two doors — twelve
+    # strings, all of them the page rather than a quotation from board 20.
+    "20" => 12,
+    "176" => 12,
+    # 116 with nothing stored: the page's chrome and title, the mono line and
+    # the empty card's glyph, title, sentence and one door — nine.
+    "116" => 9,
     "122" => 12,
     # 22 with nothing stored is the page's own chrome — its title, a subtitle
     # saying nothing is kept, the `+` disc, the back label — and the empty card's
