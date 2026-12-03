@@ -1645,18 +1645,25 @@ defmodule Kati.Screens.Rating do
   def stars(value, tappable?) do
     assigns = %{value: value, tap_tags: if(tappable?, do: star_points())}
 
+    # Symbol NODES, not the component's text glyphs: Kati's star is Material
+    # Symbols at 26 with the accent ink, and the filled/outline pair carries
+    # its own colour because a node icon is drawn as given.
     ~MOB"""
     <MishkaRating
       value={@value}
       max={5}
       size={26}
       gap={2}
-      color={Palette.accent()}
-      empty_color={Palette.sub()}
+      icon={Kati.Screens.Rating.star(:full)}
+      empty_icon={Kati.Screens.Rating.star(:empty)}
       tap_tags={@tap_tags}
     />
     """
   end
+
+  @doc false
+  def star(:full), do: Kati.UI.symbol("star", size: 26, color: Palette.accent(), fill: true)
+  def star(:empty), do: Kati.UI.symbol("star", size: 26, color: Palette.sub())
 
   defp star_points do
     Enum.flat_map(1..5, fn i ->

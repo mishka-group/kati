@@ -1431,8 +1431,8 @@ defmodule Kati.Screens.Film do
           value={f.stars}
           size={22}
           gap={2}
-          color={Palette.gold_icon()}
-          empty_color={Palette.gold_icon()}
+          icon={Kati.UI.symbol("star", size: 22, color: Palette.gold_icon(), fill: true)}
+          empty_icon={Kati.UI.symbol("star", size: 22, color: Palette.gold_icon())}
         />
       </Column>
       <Column weight={1.0}>
