@@ -372,7 +372,7 @@ defmodule Kati.UI.SettingsList do
     # The list item is the function form: leading, body and trailing are nodes
     # the caller built, which is exactly the data a tag cannot name.
     row =
-      Kati.Components.MishkaListItem.list_item(
+      Kati.Components.MishkaListRow.list_row(
         %{
           leading: leading,
           trailing: if(trailing == nil, do: nil, else: Kati.UI.SettingsList.trailing(trailing)),

@@ -221,25 +221,32 @@ defmodule Kati.UI do
     # `0xFFA0998F`.
     label_color = Palette.eyebrow()
 
-    ~MOB"""
-    <Column fill_width={true}>
-      <Row fill_width={true} align="center" padding_left={2} padding_right={2}>
-        <Box width={13} height={2} corner_radius={1} background={dash} />
-        <Spacer size={9} />
-        <Text
-          text={Kati.UI.eyebrow_label(label)}
-          font_family={Kati.Locale.mono_face()}
-          text_size={Kati.Locale.pick(10.5, 11)}
-          font_weight={Kati.Locale.pick("normal", "semibold")}
-          letter_spacing={Kati.Locale.tracking(0.16)}
-          text_color={label_color}
-        />
-        <Spacer weight={1.0} />
-        {Kati.UI.eyebrow_trailing(trailing, trailing_tap)}
-      </Row>
-      <Box fill_width={true} height={gap} />
-    </Column>
-    """
+    # The row itself is Chelekom's headless `MishkaSectionLabel`: rule, label,
+    # the flexing spacer and the trailing control are its structure, and every
+    # design number is passed in — the component contributes none of its own
+    # once a prop is given. `uppercase: true` is safe in both scripts: Arabic
+    # has no case, so the upcase is the identity there, which is the same rule
+    # `Kati.Locale.pick/2` gives the label.
+    # The case is decided HERE and handed over as the label: `uppercase: true`
+    # in the component is a plain upcase, and a Persian heading with a Latin
+    # trade name in it (*در AniList*) came out *در ANILIST* — the one thing a
+    # Persian reader must not see. `Kati.UI.eyebrow_label/1` is the locale's
+    # own answer, so it is the label that arrives already cased.
+    Kati.Components.MishkaSectionLabel.section_label(%{
+      label: Kati.UI.eyebrow_label(label),
+      uppercase: false,
+      dash_color: dash,
+      gap: 9,
+      text_size: Kati.Locale.pick(10.5, 11),
+      font_weight: Kati.Locale.pick("normal", "semibold"),
+      letter_spacing: Kati.Locale.tracking(0.16),
+      color: label_color,
+      font_family: Kati.Locale.mono_face(),
+      trailing: Kati.UI.eyebrow_trailing(trailing, trailing_tap),
+      tail: gap,
+      padding_left: 2,
+      padding_right: 2
+    })
   end
 
   @doc """
