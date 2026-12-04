@@ -12,6 +12,11 @@ defmodule Kati.Components do
   generator is not needed for this: the components are plain modules, so
   bringing them in is a copy and a rename.
 
+  **Only what Kati uses ships.** The twenty-one components nothing in this app
+  calls were removed from this directory — they stay in `mishka_chelekom`, which
+  is where a consumer who needs them vendors them from. Keeping a module no
+  screen draws only adds beams to the device.
+
   **Headless.** Every one takes its look from props — the design's colours,
   radii and type are passed at the call site, and the component contributes
   structure and behaviour. Where a component cannot express something the
