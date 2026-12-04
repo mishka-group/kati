@@ -1,14 +1,5 @@
 defmodule Kati.Components.MishkaRating do
   @moduledoc """
-  ## Copied from `mishka_chelekom`
-
-  The code is `MishkaMob.Components.MishkaRating` with the namespace rewritten
-  and nothing else changed, so it can be diffed against its origin. PR #558
-  settled the half star and the default ink; `tap_tags` and `max` are upstream
-  too. Kati draws its Material Symbols star through `icon`/`empty_icon` nodes
-  rather than the component's text glyphs.
-
-
   Native Mob port of Mishka Chelekom's **headless Rating** — a row of stars with
   a real half star.
 

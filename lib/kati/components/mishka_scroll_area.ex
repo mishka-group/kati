@@ -29,14 +29,14 @@ defmodule Kati.Components.MishkaScrollArea do
   |------|--------|---------|---------|
   | `orientation` | `:vertical` `:horizontal` | `:vertical` | Scroll axis. |
   | `height` | number | `nil` | Viewport height. Required for a vertical scroller to scroll at all. |
-  | `lazy` | boolean | `false` | Let Mob's lazy list compose only the rows on screen. |
-  | `on_end_reached` | event tag | — | Sent when a lazy list reaches its end. |
-  | `fill_width` | boolean | unset | The scroller spans its parent. |
-  | `accessibility_id` | string | unset | Native testTag on the scroller. |
   | `id` | string | `nil` | Registers the scroller so it can be scrolled by id. |
   | `background` | color token / ARGB int | `nil` | Viewport fill. |
   | `padding` | spacing token / number | `nil` | Padding inside the viewport. |
   | `corner_radius` | radius token / number | `nil` | Rounds the viewport. |
+  | `lazy` | boolean | `false` | Let Mob's lazy list compose only the rows on screen. |
+  | `on_end_reached` | event tag | — | Sent as `{:tap, tag}` when a lazy list reaches its end. |
+  | `fill_width` | boolean | unset | The scroller spans its parent. |
+  | `accessibility_id` | string | unset | Native testTag on the scroller. |
 
   Not ported: the `*_class` attrs, which style a scrollbar the platform owns.
 
@@ -88,13 +88,18 @@ defmodule Kati.Components.MishkaScrollArea do
       </Scroll>
       """
       |> put(:axis, axis)
-      |> put(:id, Map.get(props, :id))
       |> put(:lazy, Map.get(props, :lazy))
       |> put(:on_end_reached, Event.handler(Map.get(props, :on_end_reached)))
       |> put(:fill_width, Map.get(props, :fill_width))
       |> put(:accessibility_id, Map.get(props, :accessibility_id))
+      |> put(:id, Map.get(props, :id))
 
+    # `lazy` and `on_end_reached` describe the Scroll itself; `fill_width` and
+    # `accessibility_id` describe the node the caller is handed, which is the
+    # Scroll when nothing was wrapped and the Box around it when something was.
     wrap(scroller, props)
+    |> put(:fill_width, Map.get(props, :fill_width))
+    |> put(:accessibility_id, Map.get(props, :accessibility_id))
   end
 
   # The Scroll itself takes no size or decoration, so a bounded, decorated area

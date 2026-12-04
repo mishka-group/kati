@@ -54,8 +54,8 @@ defmodule Kati.Components.MishkaChip do
   | `padding_y` | spacing token / number | `padding` | Top and bottom, overriding `padding`. |
   | `corner_radius` | radius token / number | `:radius_pill` | Corner rounding. |
   | `text_size` | text-size token / number | `:base` | Label size. |
+  | `font_family` | string | unset | Label face, put on the node as Mob's `font`. |
   | `font_weight` | `:medium` `:semibold` `:bold` `:light` `:thin` | `nil` — regular | Label weight. |
-  | `font_family` | font family string | `nil` — the inherited face | Label face, for a design whose chips are set in its mono. |
   | `max_lines` | integer | `nil` — unbounded | Caps the label. |
   | `align` | `:center` `:leading` `:trailing` … | `nil`, `:center` when sized | Where content sits in the box. |
   | `trailing` | string, node, or list | `nil` | Content after the label — a count, a ✕, an icon. |
@@ -258,8 +258,8 @@ defmodule Kati.Components.MishkaChip do
       text_color={ink}
     />
     """
+    |> put(:font, Map.get(props, :font_family))
     |> put(:font_weight, Map.get(props, :font_weight))
-    |> put(:font_family, Map.get(props, :font_family))
     |> put(:max_lines, Map.get(props, :max_lines))
     |> put(:id, label_tag(Map.get(props, :id)))
   end

@@ -238,18 +238,18 @@ defmodule Kati.Components.MishkaSegmentedControl do
   """
   @spec option(term(), String.t(), keyword()) :: map()
   def option(id, label, opts \\ []) do
-    %{
-      type: @option_type,
-      props: %{
-        id: id,
-        label: label,
-        disabled: Keyword.get(opts, :disabled, false),
-        leading: Keyword.get(opts, :leading),
-        trailing: Keyword.get(opts, :trailing),
-        on_tap: Keyword.get(opts, :on_tap)
-      },
-      children: []
-    }
+    # Unset slots stay OFF the option: a nil `leading` on the node is a value
+    # the renderer has to interpret, and the option it builds must be the same
+    # map a `<MishkaSegmentedControlOption>` with only id and label produces.
+    props =
+      %{id: id, label: label, disabled: Keyword.get(opts, :disabled, false)}
+      |> then(fn p -> if(opts[:leading], do: Map.put(p, :leading, opts[:leading]), else: p) end)
+      |> then(fn p ->
+        if(opts[:trailing], do: Map.put(p, :trailing, opts[:trailing]), else: p)
+      end)
+      |> then(fn p -> if(opts[:on_tap], do: Map.put(p, :on_tap, opts[:on_tap]), else: p) end)
+
+    %{type: @option_type, props: props, children: []}
   end
 
   @doc """

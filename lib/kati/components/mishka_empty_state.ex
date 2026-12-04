@@ -21,8 +21,8 @@ defmodule Kati.Components.MishkaEmptyState do
   ## The title carries type when the caller says so
 
   `title_size`, `title_weight` and `title_line_height` exist because a heading
-  copied from a drawing is often not the component's `:xl` regular text — the
-  Film page's gone and empty pages want 22pt bold at 1.25 leading. Each is
+  copied from a drawing is often not the component's `:xl` regular text — a
+  page's gone or empty block often wants 22pt bold at 1.25 leading. Each is
   absent unless asked for, so an empty state that sets none of them draws the
   same `Text` it always did.
 
@@ -42,8 +42,14 @@ defmodule Kati.Components.MishkaEmptyState do
   | `title_size` | text token / number | `:xl` | Heading size. |
   | `title_weight` | `:regular`, `:medium`, `:semibold`, `:bold`, … | unset | Heading weight. |
   | `title_line_height` | number | unset | Multiplier of `title_size`. |
-  | `title_letter_spacing` | number (sp) | unset | Tracking on the heading. |
   | `description` | string | `nil` | Supporting text. |
+  | `description_size` | text token / number | `:base` | Supporting text size. |
+  | `description_color` | color token / ARGB int | `:muted` | Supporting text ink. |
+  | `description_line_height` | number | unset | Multiplier of `description_size`. |
+  | `text_gap` | number | `6` | Space between the heading and the description. |
+  | `indicator_gap` | number | `10` | Space below a string `indicator`. |
+  | `actions_gap` | number | `16` | Space between the text and the actions row. |
+  | `actions_spacing` | number | `8` | Space between actions in the row. |
   | `align` | `:center` `:leading` `:left` | `:center` | Indicator above and centred, beside, or above and left-aligned. |
   | `indicator` | string | `nil` | A glyph or emoji shown above/beside the text. |
   | `padding` | spacing token / number | `:space_xl` | Padding around the block. |
@@ -161,7 +167,7 @@ defmodule Kati.Components.MishkaEmptyState do
         {centre(indicator(props, indicator_nodes))}
         {centre(text_block(props, :center))}
         {centre(body)}
-        {centre(actions_row(actions))}
+        {centre(actions_row(actions, props))}
       </Column>
     </Box>
     """
@@ -178,15 +184,15 @@ defmodule Kati.Components.MishkaEmptyState do
       {indicator(props, indicator_nodes)}
       {text_block(props, :left)}
       {body}
-      {actions_or_none(actions)}
+      {actions_or_none(actions, props)}
     </Column>
     """
     |> with_props(padding(props))
     |> with_id(Map.get(props, :id))
   end
 
-  defp actions_or_none([]), do: []
-  defp actions_or_none(actions), do: actions_row(actions)
+  defp actions_or_none([], _props), do: []
+  defp actions_or_none(actions, props), do: actions_row(actions, props)
 
   defp centre(nodes) do
     ~MOB"""
@@ -204,7 +210,7 @@ defmodule Kati.Components.MishkaEmptyState do
       <Column fill_width={true}>
         {text_block(props, :leading)}
         {body}
-        {actions_row(actions)}
+        {actions_row(actions, props)}
       </Column>
     </Row>
     """
@@ -223,7 +229,7 @@ defmodule Kati.Components.MishkaEmptyState do
     ~MOB"""
     <Column :if={is_binary(glyph)}>
       {mark}
-      <Spacer size={10} />
+      <Spacer size={Map.get(props, :indicator_gap) || 10} />
     </Column>
     """
   end
@@ -258,13 +264,17 @@ defmodule Kati.Components.MishkaEmptyState do
       ~MOB"""
       <Text text={description} text_size={:base} text_color={:muted} :if={is_binary(description)} />
       """
+      |> with_props(description_type(props))
       |> with_props(align_prop(align))
       |> with_id(part(props, "description"))
 
     ~MOB"""
     <Column fill_width={centre? == false}>
       {heading}
-      <Spacer size={6} :if={is_binary(title) and is_binary(description)} />
+      <Spacer
+        size={Map.get(props, :text_gap) || 6}
+        :if={is_binary(title) and is_binary(description)}
+      />
       {supporting}
     </Column>
     """
@@ -280,7 +290,7 @@ defmodule Kati.Components.MishkaEmptyState do
   defp with_props(node, props), do: %{node | props: Map.merge(node.props, props)}
 
   # A nil alignment is left OFF the node, not written as a null the bridge has
-  # to interpret — the block Film draws has no `text_align` key at all.
+  # to interpret — a left-aligned block has no `text_align` key at all.
   defp align_prop(nil), do: %{}
   defp align_prop(align), do: %{text_align: align}
 
@@ -296,6 +306,13 @@ defmodule Kati.Components.MishkaEmptyState do
   # Uniform padding unless the caller names an edge. An edge-only call writes
   # no `padding` key at all — `0` and "absent" are different to the bridge,
   # and the page that passes its own geometry should get exactly that key set.
+  defp description_type(props) do
+    %{}
+    |> maybe(:text_size, Map.get(props, :description_size))
+    |> maybe(:text_color, Map.get(props, :description_color))
+    |> maybe(:line_height, Map.get(props, :description_line_height))
+  end
+
   defp padding(props) do
     uniform = Map.get(props, :padding)
 
@@ -323,8 +340,6 @@ defmodule Kati.Components.MishkaEmptyState do
     end
   end
 
-  defp actions_row([]), do: ~MOB(<Column />)
-
   # Owning the slot means owning the layout, and the layout needs owning.
   #
   # A Row hands the first child every pixel it asks for, and a control that has
@@ -344,15 +359,18 @@ defmodule Kati.Components.MishkaEmptyState do
   # an aligned Box, and a Column cannot align its own children (Mob maps it to a
   # bare Compose Column, no horizontalAlignment). Fill the Row and the actions
   # silently move to the left edge.
-  defp actions_row(actions) do
+  defp actions_row(actions, props) do
+    spacing = Map.get(props, :actions_spacing) || 8
+    assigns = %{spacing: spacing, gap: Map.get(props, :actions_gap) || 16}
+
     spaced =
       actions
       |> Enum.map(&hug/1)
-      |> Enum.intersperse(~MOB(<Spacer size={8} />))
+      |> Enum.intersperse(~MOB(<Spacer size={@spacing} />))
 
     ~MOB"""
     <Column>
-      <Spacer size={16} />
+      <Spacer size={@gap} />
       <Row>
         {spaced}
       </Row>

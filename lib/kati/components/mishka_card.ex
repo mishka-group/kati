@@ -1,26 +1,17 @@
 defmodule Kati.Components.MishkaCard do
   @moduledoc """
-  A headless card surface: fill, corners, shadow, padding and an optional tap —
-  with the parts Chelekom's headless web Card declares: a figure, a title, the
-  content, and a row of actions.
-
-  Chelekom's Mob set has no generic Card. `MishkaPreviewCard` is a trigger plus
-  a floating detail card, not a static surface, and `MishkaEmptyState` fixes its
-  own layout. This module is the small missing piece: it draws the container
-  and leaves the content to the caller.
+  Native Mob port of Mishka Chelekom's **headless Card** — a surface that holds
+  an optional figure, a title, content and a row of actions.
 
   ## Direction
 
-  `direction: :row` keeps the children on one line — the Film rating card is a
-  row of two columns plus a chevron. The default is `:column`.
-
+  `direction: :row` keeps the children on one line; the default is `:column`.
   The component is deliberately a plain `Row`/`Column` node rather than a Box:
   a card that stacks its children is what `Column` already means, and a card
   whose children sit side by side is what `Row` already means. Wrapping either
-  in a Box would add a node with no visual or semantic job, and the first
-  alignment bug would be in the wrapper.
+  in a Box would add a node with no visual or semantic job.
 
-  ## Ported from the headless web Card
+  ## Parts
 
   The web component's anatomy is a root holding an optional `figure` and a
   `body`, where the body holds `title`, `content` and `actions`. The two parts
@@ -31,18 +22,16 @@ defmodule Kati.Components.MishkaCard do
     the slots at every call site is what the prop exists to prevent.
   * `title` and `actions` — when either is present the rest of the children
     become a body, so the title reads first and the actions last. With neither,
-    the children sit directly in the root exactly as before.
+    the children sit directly in the root.
 
   The body is a plain `Column`: Mob has no `<figure>`, `<div>` or `<h3>` node,
   so there is no wrapper to draw for `figure`, no `title_level`, and no
-  `aria-labelledby`. `id` stays a native testTag rather than an ARIA anchor.
+  `aria-labelledby`. `id` is a native testTag rather than an ARIA anchor.
 
   Not ported, because the platform has no equivalent:
 
   * `title_level` — Mob text nodes carry no heading role.
   * `href` / `navigate` / `patch` — `on_tap` is the native click target.
-  * `on_long_press` is a Mob prop, not a web one: a card that holds a row
-    action passes `{pid, tag}` and the screen receives `{:long_press, tag}`.
   * `class` and the `*_class` hooks — Mob styles through the props below.
 
   ## Slots
@@ -50,7 +39,7 @@ defmodule Kati.Components.MishkaCard do
   All three of the web component's slots are ported as tags, so markup reads
   the way the Phoenix component does:
 
-      <MishkaCard corner_radius={22} background={Palette.card()}>
+      <MishkaCard corner_radius={22} background={:surface}>
         <MishkaCardFigure>
           <Image src={poster} width={120} height={180} />
         </MishkaCardFigure>
@@ -94,6 +83,7 @@ defmodule Kati.Components.MishkaCard do
   | `border_color` / `border_width` | color / number | unset | Outline. |
   | `align` | `:center`, `:leading`, … | unset | Cross-axis alignment, in either direction: a row's vertical, a column's horizontal. |
   | `on_tap` | event tag | unset | Makes the surface tappable. |
+  | `on_long_press` | event tag | unset | Long-press handler, where the platform has one. |
   | `id` | string | unset | Native testTag on the surface. |
 
   Every unset prop is left off the node entirely, not written as `nil`.
@@ -103,6 +93,8 @@ defmodule Kati.Components.MishkaCard do
   the nodes their own margins. Padding sits on the root, so a figure is inset
   by it like any other child; pad the content instead when the image should
   run to the card's edge.
+
+  **Documentation:** https://mishka.tools/chelekom/docs/mob/card
   """
 
   @figure_type :mishka_card_figure
@@ -110,6 +102,8 @@ defmodule Kati.Components.MishkaCard do
   @actions_type :mishka_card_actions
 
   @slot_types [@figure_type, @title_type, @actions_type]
+
+  alias Kati.Components.Event
 
   @doc """
   Composite expander (`<MishkaCard />`).
@@ -185,11 +179,8 @@ defmodule Kati.Components.MishkaCard do
       |> put_some(:padding_left, Map.get(props, :padding_left))
       |> put_some(:border_color, Map.get(props, :border_color))
       |> put_some(:border_width, Map.get(props, :border_width))
-      |> put_some(:on_tap, Map.get(props, :on_tap))
-      # The card is a surface people hold their finger on as often as they tap
-      # it — a row action hidden from the page (Remove, in Habits) lives here.
-      # Passed through as mob's own prop; the message is `{:long_press, tag}`.
-      |> put_some(:on_long_press, Map.get(props, :on_long_press))
+      |> put_some(:on_tap, Event.handler(Map.get(props, :on_tap)))
+      |> put_some(:on_long_press, Event.handler(Map.get(props, :on_long_press)))
       |> put_some(:id, Map.get(props, :id))
 
     base = put_some(base, :align, Map.get(props, :align))
@@ -209,7 +200,7 @@ defmodule Kati.Components.MishkaCard do
   end
 
   # A string title is a bare `Text`; a node or a list is used as given, so a
-  # screen that wants the design's type passes its own styled node.
+  # caller that wants its own type passes a styled node.
   defp title_nodes(nil), do: []
 
   defp title_nodes(title) when is_binary(title) do

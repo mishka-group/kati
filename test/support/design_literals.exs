@@ -344,6 +344,9 @@ defmodule Kati.DesignLiterals do
       # `MishkaCard`'s row/column choice: a layout instruction, never a word.
       :direction,
       :font_family,
+      # Mob's own name for the face: `Text` reads `font`, and the upstream
+      # components put a caller's face on the node with it.
+      :font,
       :font_weight,
       :title_weight,
       :app_font,
