@@ -548,18 +548,20 @@ defmodule Kati.UI do
     # of a font and resolve to a system typeface instead of Plus Jakarta.
     family = Keyword.get(base, :font_family) || Kati.Locale.face_prop()
 
-    ~MOB"""
-    <Text
-      text={text}
-      text_size={size}
-      text_color={color}
-      font_weight={weight}
-      font_family={family}
-      line_height={line_height}
-      letter_spacing={tracking}
-      text_align={align}
-    />
-    """
+    # One paragraph, drawn by `MishkaParagraph`: Mob's Text takes a single
+    # style, so the runs are joined and the base run is the paragraph's style —
+    # the same flattening this function always did, with the structure (and the
+    # props) coming from the component.
+    Kati.Components.MishkaParagraph.paragraph(%{
+      text: text,
+      size: size,
+      color: color,
+      weight: weight,
+      leading: line_height,
+      tracking: tracking,
+      align: align,
+      font: family
+    })
   end
 
   # Shorthands for the two things the four screens actually ask for; anything

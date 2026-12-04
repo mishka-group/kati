@@ -101,7 +101,12 @@ defmodule Kati.PersianFontTest do
       {Kati.Screens.LanguagePick, "Picking فارسی flips the whole interface"},
       {Kati.Screens.LanguagePick, "RIGHT TO LEFT · ۱۲۳۴ · SHAMSI"},
       {Kati.Screens.Settings, "English · فارسی"},
-      {Kati.Screens.SearchSpec, "Typing ي finds ی."}
+      {Kati.Screens.SearchSpec, "Typing ي finds ی."},
+      # Names the scripts it counts rather than speaking one — the sentence was
+      # drawn as separate runs before `rich_text/1` became one paragraph, so
+      # the sweep only sees it whole now. Latin face, like the four above.
+      {Kati.Screens.SearchTyping,
+       "One more character. 2 minimum in Latin, 1 in فارسی, العربية, 中文, 日本語."}
       # Board 44's note about board 60 has gone with the board's own week: a
       # device with no plan draws `Kati.UI.MealsEmpty` now, and the sentence
       # naming فارسی survives only in the installed frame.
