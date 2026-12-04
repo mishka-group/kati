@@ -16,7 +16,10 @@ defmodule Kati.MishkaTextInputTest do
     assert node.type == :text_field
     assert node.props.value == "Dune"
     assert node.props.placeholder == "Title"
-    assert node.props.multiline == true
+    # `multiline` is translated to the renderer's own row count — the field
+    # reads `lines`, and a raw `multiline` prop would be a key nothing draws.
+    assert node.props.lines == 3
+    refute Map.has_key?(node.props, :multiline)
     assert node.props.text_size == 14
     assert node.props.accessibility_id == "review"
 
