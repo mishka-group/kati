@@ -2392,7 +2392,7 @@ msgstr[1] "%{n} سرویس"
 #: lib/kati/screens/money.ex:389
 #, elixir-autogen, elixir-format
 msgid "Cost per watched hour is the figure worth looking at. Paused services keep their row and leave the total. Prices are owned by 92."
-msgstr "هزینه به ازای هر ساعت تماشا مهم‌ترین عدد این صفحه است."
+msgstr "هزینهٔ هر ساعت تماشا عددی است که ارزش دیدن دارد. سرویس‌های متوقف ردیف خود را نگه می‌دارند و از جمع بیرون می‌مانند. قیمت‌ها را صفحهٔ ۹۲ نگه می‌دارد."
 
 #: lib/kati/screens/money.ex:134
 #, elixir-autogen, elixir-format
