@@ -1139,8 +1139,8 @@ defmodule Kati.Screens.Season do
   strip at all. See `offered_orders/1`.
   """
   @spec orders(map()) :: map()
-  def orders(%{orders: []}), do: ~MOB"<Spacer size={0} />"
-  def orders(%{orders: [_only_one]}), do: ~MOB"<Spacer size={0} />"
+  def orders(%{orders: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
+  def orders(%{orders: [_only_one]}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def orders(s) do
     tiles =
@@ -1190,7 +1190,7 @@ defmodule Kati.Screens.Season do
   it — `nil` here — draws no disc.
   """
   @spec explain_disc(term()) :: map()
-  def explain_disc(nil), do: ~MOB"<Spacer size={0} />"
+  def explain_disc(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def explain_disc(tap) do
     Kati.Components.MishkaActionIcon.action_icon(
@@ -1335,7 +1335,7 @@ defmodule Kati.Screens.Season do
   Above the episode list, because the list is the thing that failed to change.
   """
   @spec refusal(String.t() | nil) :: map()
-  def refusal(nil), do: ~MOB"<Spacer size={0} />"
+  def refusal(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def refusal(message) do
     assigns = %{message: message}
@@ -1504,7 +1504,7 @@ defmodule Kati.Screens.Season do
   which take the `weight` and give way instead. It always reads whole.
   """
   @spec badge(map() | nil) :: map()
-  def badge(nil), do: ~MOB"<Spacer size={0} />"
+  def badge(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def badge(badge) do
     {bg, fg} =

@@ -198,7 +198,7 @@ defmodule Kati.Screens.AddToList do
   end
 
   @doc false
-  def header_sub(%{subject: nil}), do: ~MOB"<Spacer size={0} />"
+  def header_sub(%{subject: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def header_sub(assigns) do
     inner = %{name: assigns.subject, count: Kati.Screens.AddToList.in_lists(assigns)}
@@ -491,7 +491,7 @@ defmodule Kati.Screens.AddToList do
     """
   end
 
-  def error_note(_none), do: ~MOB"<Spacer size={0} />"
+  def error_note(_none), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @impl true
   def handle_info({:tap, :close}, socket), do: {:noreply, Kati.Screens.Resume.pop(socket)}

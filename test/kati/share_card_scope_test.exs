@@ -110,7 +110,7 @@ defmodule Kati.ShareCardScopeTest do
       present =
         YearShare.change_pill(%{change: "18%", direction: :up}) |> inspect(limit: :infinity)
 
-      assert absent == inspect(%{type: :spacer, children: [], props: %{size: 0}})
+      assert absent == inspect(%{type: :box, children: [], props: %{width: 0, fill_width: false, height: 0}})
       assert present =~ "18%"
     end
 

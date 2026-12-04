@@ -1138,7 +1138,7 @@ defmodule Kati.Screens.Gallery do
   end
 
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: ~MOB"<Box fill_width={true} height={1} background={Palette.hairline()} />"

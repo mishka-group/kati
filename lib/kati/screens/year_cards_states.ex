@@ -907,7 +907,7 @@ defmodule Kati.Screens.YearCardsStates do
   # Inset by the ring's 2pt on each side, the way screen 01's stack insets its
   # own. With no picture the paper square underneath is already the drawing's
   # placeholder, so nothing is drawn over it.
-  def poster_art(nil), do: ~MOB"<Spacer size={0} />"
+  def poster_art(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def poster_art(src) do
     ~MOB"""

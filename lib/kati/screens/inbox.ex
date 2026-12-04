@@ -457,7 +457,7 @@ defmodule Kati.Screens.Inbox do
   *Check now* on the watcher card: look for news without waiting for the
   cadence. Gone while a check is already running.
   """
-  def check_pill(true), do: ~MOB"<Spacer size={0} />"
+  def check_pill(true), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def check_pill(false),
     do: Kati.UI.SettingsList.action_pill(gettext("Check now"), {self(), :check_now})
@@ -1308,7 +1308,7 @@ defmodule Kati.Screens.Inbox do
   end
 
   @doc "Why the last check could not run, with the way to fix it."
-  def check_note(nil), do: ~MOB"<Spacer size={0} />"
+  def check_note(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def check_note(message) do
     assigns = %{message: message}
@@ -1345,7 +1345,7 @@ defmodule Kati.Screens.Inbox do
   different clock entirely.
   """
   @spec refusal(String.t() | nil) :: map()
-  def refusal(nil), do: ~MOB"<Spacer size={0} />"
+  def refusal(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def refusal(message) do
     assigns = %{message: message}
@@ -1579,7 +1579,7 @@ defmodule Kati.Screens.Inbox do
   # `<Box fill_width height={1} background={color}>`, which is the node this
   # screen drew by hand, so every pixel row carries the full colour again.
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: MishkaSeparator.separator(color: Palette.hairline(), thickness: 1, render: :box)

@@ -1149,7 +1149,7 @@ defmodule Kati.Screens.Rating do
   Drawn only while editing; a new log has nothing to be a rewatch of yet.
   """
   @spec rewatch_door(boolean()) :: map()
-  def rewatch_door(false), do: ~MOB"<Spacer size={0} />"
+  def rewatch_door(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def rewatch_door(true) do
     ~MOB"""
@@ -1301,7 +1301,7 @@ defmodule Kati.Screens.Rating do
   paragraph on the sheet that wraps.
   """
   @spec save_notice(String.t() | nil) :: map()
-  def save_notice(nil), do: ~MOB"<Spacer size={0} />"
+  def save_notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def save_notice(message) do
     ~MOB"""
@@ -1386,7 +1386,7 @@ defmodule Kati.Screens.Rating do
   # `shaped/3` on why `rewatch_number` of 1 (or of nothing) answers `nil`. The
   # 9pt spacer above stays where it is: it belongs to the block, and taking it
   # away with the badge would move the meta line up on a real log.
-  def rewatch(nil), do: ~MOB"<Spacer size={0} />"
+  def rewatch(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def rewatch(label) do
     text = ~MOB"""
@@ -1839,7 +1839,7 @@ defmodule Kati.Screens.Rating do
   @spec spoiler_toggle(String.t() | nil, boolean()) :: map()
   def spoiler_toggle(label, live? \\ false)
 
-  def spoiler_toggle(nil, false), do: ~MOB"<Spacer size={0} />"
+  def spoiler_toggle(nil, false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def spoiler_toggle(nil, true) do
     ~MOB"""
@@ -2034,7 +2034,7 @@ defmodule Kati.Screens.Rating do
   end
 
   @doc false
-  def editor(_key, _w, false), do: ~MOB"<Spacer size={0} />"
+  def editor(_key, _w, false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def editor(:watched_on, w, true) do
     assigns = %{
@@ -2224,7 +2224,7 @@ defmodule Kati.Screens.Rating do
   end
 
   @doc false
-  def where_note(false), do: ~MOB"<Spacer size={0} />"
+  def where_note(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def where_note(true) do
     # Built above the sigil rather than inside the attribute: the sentence is
@@ -2327,7 +2327,7 @@ defmodule Kati.Screens.Rating do
   def tag_field(w) do
     case Map.get(w, :tag_draft) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       draft ->
         assigns = %{
@@ -2371,7 +2371,7 @@ defmodule Kati.Screens.Rating do
   def suggestion_row(w) do
     case Kati.Screens.Rating.suggestions(w) do
       [] ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       words ->
         assigns = %{
@@ -2780,7 +2780,7 @@ defmodule Kati.Screens.Rating do
   end
 
   @doc false
-  def place_chips(false, _chips), do: ~MOB"<Spacer size={0} />"
+  def place_chips(false, _chips), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def place_chips(true, chips) do
     assigns = %{chips: chips}

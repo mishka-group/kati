@@ -221,7 +221,7 @@ defmodule Kati.Screens.ShelfSelection do
   end
 
   @doc false
-  def select_all(false, _label, _tag), do: ~MOB"<Spacer size={0} />"
+  def select_all(false, _label, _tag), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def select_all(true, label, tag) do
     SettingsList.action_pill(label, {self(), tag})

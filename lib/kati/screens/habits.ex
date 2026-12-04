@@ -217,7 +217,7 @@ defmodule Kati.Screens.Habits do
   the bottom of the phone, and a control whose result is out of frame reads as
   broken.
   """
-  def body(%{habits: [], adding?: true}), do: ~MOB"<Spacer size={0} />"
+  def body(%{habits: [], adding?: true}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def body(%{habits: []} = assigns), do: empty_state(assigns)
 
@@ -272,7 +272,7 @@ defmodule Kati.Screens.Habits do
     """
   end
 
-  def composer(_assigns), do: ~MOB"<Spacer size={0} />"
+  def composer(_assigns), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc false
   def save_pill do
@@ -312,7 +312,7 @@ defmodule Kati.Screens.Habits do
     )
   end
 
-  defp error_line(nil), do: ~MOB"<Spacer size={0} />"
+  defp error_line(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   defp error_line(message) do
     ~MOB"""

@@ -35,6 +35,13 @@ verified on device by killing `:mob_screen` and watching it come back.
   (`MobBridge.kt:2662`). `fill_width: false` does **not** opt out. Mob's README
   says otherwise and is wrong for Box on Android.
 - `Row` and `Column` hug their content. Use them for anything content-sized.
+- **An empty slot is `<Box width={0} height={0} fill_width={false} />`, never
+  `<Spacer size={0} />`.** The renderer gives a spacer with no positive size
+  `weight: 1` (`mobChildWeight`), so a "nothing" Spacer in a `Row` takes the
+  free width and squeezes its siblings — a `Follow` row truncated with half the
+  row empty. `[]` is also fine where a node list is expected; a spacer with a
+  real size is a gap. When the share itself is the point, write
+  `<Spacer weight={1.0} />`.
 - Overlays need **`fill_height: true`**, or `align:` has no viewport to align
   against.
 - **Nothing wraps** and no geometry is reported back to `render/1`. Grids are

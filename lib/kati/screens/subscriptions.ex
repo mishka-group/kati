@@ -377,7 +377,7 @@ defmodule Kati.Screens.Subscriptions do
   this page is about.
   """
   @spec change_line(map()) :: map()
-  def change_line(%{change_amount: nil}), do: ~MOB"<Spacer size={0} />"
+  def change_line(%{change_amount: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def change_line(m) do
     assigns = %{lead: m.change_lead, amount: m.change_amount, rest: m.change_rest}
@@ -487,7 +487,7 @@ defmodule Kati.Screens.Subscriptions do
   the class of defect `Kati.Write.message/1` exists to stop one layer down.
   """
   @spec row_line(String.t() | nil, term()) :: map()
-  def row_line(nil, _colour), do: ~MOB"<Spacer size={0} />"
+  def row_line(nil, _colour), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def row_line(line, colour) do
     assigns = %{line: line, colour: colour}
@@ -545,7 +545,7 @@ defmodule Kati.Screens.Subscriptions do
   # because £5.00 buying nothing is not a price per hour. Two clauses rather
   # than a nil-rate branch, so the shapes stay honestly different.
   @doc false
-  def money(%{price: nil}, _paused?), do: ~MOB"<Spacer size={0} />"
+  def money(%{price: nil}, _paused?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def money(row, true) do
     ~MOB"""
@@ -612,8 +612,8 @@ defmodule Kati.Screens.Subscriptions do
   # service is being used has nothing worth a look, and a card that appeared
   # every month regardless would be a card nobody reads. Board 23 always draws
   # it because board 23's reader is paying £13.99 for six hours.
-  def suggestion(nil, _shown?, _reminded?), do: ~MOB"<Spacer size={0} />"
-  def suggestion(_advice, false, _reminded?), do: ~MOB"<Spacer size={0} />"
+  def suggestion(nil, _shown?, _reminded?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
+  def suggestion(_advice, false, _reminded?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def suggestion(advice, true, reminded?) do
     [
@@ -673,7 +673,7 @@ defmodule Kati.Screens.Subscriptions do
   reading, it just has one answer instead of two.
   """
   @spec confirm_slot(map(), boolean()) :: map()
-  def confirm_slot(%{remind_on: nil}, _reminded?), do: ~MOB"<Spacer size={0} />"
+  def confirm_slot(%{remind_on: nil}, _reminded?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def confirm_slot(s, reminded?) do
     assigns = %{
@@ -875,7 +875,7 @@ defmodule Kati.Screens.Subscriptions do
   and the Box's own `height(1.dp)` is applied after padding and pins the box, so
   a 1pt child cannot grow it. It adds an invisible node and no pixel.
   """
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: Kati.Components.MishkaSeparator.separator(color: Palette.hairline(), render: :box)

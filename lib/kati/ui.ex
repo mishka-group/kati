@@ -428,7 +428,7 @@ defmodule Kati.UI do
   @doc false
   def eyebrow_trailing(label, tap \\ nil)
 
-  def eyebrow_trailing(nil, _tap), do: ~MOB"<Spacer size={0} />"
+  def eyebrow_trailing(nil, _tap), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def eyebrow_trailing(label, tap) do
     # "See all". `0xFF8A8479` is `Palette.sub/0`'s light value and no other
@@ -706,7 +706,7 @@ defmodule Kati.UI do
   def even_row(cells, opts \\ []) do
     gap = Keyword.get(opts, :gap, Kati.Theme.gap_md())
     columns = max(Keyword.get(opts, :columns, length(cells)), length(cells))
-    blank = ~MOB"<Spacer size={0} />"
+    blank = ~MOB"<Box width={0} height={0} fill_width={false} />"
 
     children =
       (cells ++ List.duplicate(blank, columns - length(cells)))
@@ -897,7 +897,7 @@ defmodule Kati.UI do
   defp chip_trailing(text, color), do: chip_count(text, color)
 
   @doc false
-  def chip_count(nil, _color), do: ~MOB"<Spacer size={0} />"
+  def chip_count(nil, _color), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def chip_count(text, color) do
     # A Box stacks, so the count has to share a Row with the label rather than

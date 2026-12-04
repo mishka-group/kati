@@ -1001,7 +1001,7 @@ defmodule Kati.Screens.WhatFits do
   ask about.
   """
   @spec mood_row([map()]) :: map()
-  def mood_row([]), do: ~MOB"<Spacer size={0} />"
+  def mood_row([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def mood_row(moods) do
     assigns = %{
@@ -1270,7 +1270,7 @@ defmodule Kati.Screens.WhatFits do
     """
   end
 
-  def where_line(_row), do: ~MOB"<Spacer size={0} />"
+  def where_line(_row), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   The over-budget row, or nothing when everything the reader has fits.
@@ -1280,7 +1280,7 @@ defmodule Kati.Screens.WhatFits do
   row. The board always has one, which is what the board is a drawing of.
   """
   @spec over(map()) :: map()
-  def over(%{over: nil}), do: ~MOB"<Spacer size={0} />"
+  def over(%{over: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def over(t) do
     row = t.over
@@ -1352,7 +1352,7 @@ defmodule Kati.Screens.WhatFits do
   end
 
   @doc false
-  def over_eyebrow(nil), do: ~MOB"<Spacer size={0} />"
+  def over_eyebrow(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   def over_eyebrow(label), do: Kati.UI.Eyebrow.quiet(label)
 
   @doc false

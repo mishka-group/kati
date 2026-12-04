@@ -470,7 +470,7 @@ defmodule Kati.Screens.AddByHandRecord do
 
   @doc false
   @spec error(String.t() | nil) :: map()
-  def error(nil), do: ~MOB"<Spacer size={0} />"
+  def error(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def error(message) do
     assigns = %{message: message}
@@ -561,7 +561,7 @@ defmodule Kati.Screens.AddByHandRecord do
   pictures of the state the chip row above opens.
   """
   @spec artist_inset(atom()) :: map()
-  def artist_inset(:artist), do: ~MOB"<Spacer size={0} />"
+  def artist_inset(:artist), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # The eyebrow is wrapped and called exactly as it was.
   # `Kati.UI.Eyebrow.quiet/1` still pins `font_family="mono"` and still runs its

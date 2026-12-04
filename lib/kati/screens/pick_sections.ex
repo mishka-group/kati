@@ -404,7 +404,7 @@ defmodule Kati.Screens.PickSections do
   another pair of keys in the component's `container/2`, put only when given, so
   that no existing icon's node changes.
   """
-  def badge(false), do: ~MOB"<Spacer size={0} />"
+  def badge(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def badge(true) do
     # `0xFFFBFAF8` LEFT AS A LITERAL. `Kati.Theme.Palette` names four meanings

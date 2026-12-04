@@ -424,7 +424,7 @@ defmodule Kati.Screens.Week do
   end
 
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # `render: :box`: the component's default `:divider` is Material3's
   # antialiased `drawLine`, whose last pixel row lands lighter than the rule.

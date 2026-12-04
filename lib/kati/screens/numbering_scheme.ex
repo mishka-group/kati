@@ -298,7 +298,7 @@ defmodule Kati.Screens.NumberingScheme do
   end
 
   @doc "A write the store refused, said under the row it failed to change."
-  def refusal(nil), do: ~MOB"<Spacer size={0} />"
+  def refusal(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def refusal(message) do
     assigns = %{message: message}
@@ -315,7 +315,7 @@ defmodule Kati.Screens.NumberingScheme do
   The comparison band — eyebrow, card — or nothing when no episode of the show
   has an absolute number.
   """
-  def comparison(%{example: nil}), do: ~MOB"<Spacer size={0} />"
+  def comparison(%{example: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def comparison(%{example: example}) do
     assigns = %{card: Kati.Screens.NumberingScheme.comparison_card(example)}

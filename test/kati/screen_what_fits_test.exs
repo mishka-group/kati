@@ -72,7 +72,7 @@ defmodule Kati.ScreenWhatFitsTest do
     test "and the board keeps its four moods" do
       assert length(WhatFits.Sample.tonight().moods) == 4
       assert inspect(WhatFits.mood_row(WhatFits.Sample.tonight().moods)) =~ "Light"
-      assert WhatFits.mood_row([]) == %{type: :spacer, children: [], props: %{size: 0}}
+      assert WhatFits.mood_row([]) == %{type: :box, children: [], props: %{width: 0, height: 0, fill_width: false}}
     end
   end
 
@@ -151,7 +151,7 @@ defmodule Kati.ScreenWhatFitsTest do
 
       assert t.over == nil
       assert t.over_label == nil
-      assert WhatFits.over(t) == %{type: :spacer, children: [], props: %{size: 0}}
+      assert WhatFits.over(t) == %{type: :box, children: [], props: %{width: 0, height: 0, fill_width: false}}
     end
 
     test "and it carries no Tomorrow pill, because nothing records a deferral" do

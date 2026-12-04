@@ -149,7 +149,7 @@ defmodule Kati.MediaCacheTest do
     end
 
     test "the notice is drawn only when there is something to say" do
-      assert DataSources.cache_notice(nil) == %{type: :spacer, children: [], props: %{size: 0}}
+      assert DataSources.cache_notice(nil) == %{type: :box, children: [], props: %{width: 0, height: 0, fill_width: false}}
       assert inspect(DataSources.cache_notice("Cleared 4 cached rows.")) =~ "Cleared 4"
     end
   end

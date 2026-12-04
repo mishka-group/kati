@@ -603,9 +603,9 @@ defmodule Kati.Screens.Restore do
   the ciphertext, so the unlocked and locked cards are two different sets of
   facts rather than one set with holes punched in it.
   """
-  def file_card(nil), do: ~MOB"<Spacer size={0} />"
+  def file_card(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
-  def file_card(%{summary: nil}), do: ~MOB"<Spacer size={0} />"
+  def file_card(%{summary: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def file_card(file) do
     summary = file.summary
@@ -752,7 +752,7 @@ defmodule Kati.Screens.Restore do
   # carries `%{index} از %{total} · برای همه` — so it is not `Kati.Locale.pick/2`'d
   # into a comma the way a prose list is.
   @doc false
-  def envelope_line(nil), do: ~MOB"<Spacer size={0} />"
+  def envelope_line(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def envelope_line(encryption) do
     text =
@@ -799,7 +799,7 @@ defmodule Kati.Screens.Restore do
     )
   end
 
-  def unlock_field(_job), do: ~MOB"<Spacer size={0} />"
+  def unlock_field(_job), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # ── What will happen ─────────────────────────────────────────────────────────
 
@@ -1044,7 +1044,7 @@ defmodule Kati.Screens.Restore do
     )
   end
 
-  def mode_note(_job), do: ~MOB"<Spacer size={0} />"
+  def mode_note(_job), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   The single ink CTA — the safe path's only button, and the one that commits.
@@ -1203,7 +1203,7 @@ defmodule Kati.Screens.Restore do
   refusal is not painted as a failure, because `:into_empty` refusing is the
   safest thing this screen can do and it should read as a decision.
   """
-  def notice_block(nil), do: ~MOB"<Spacer size={0} />"
+  def notice_block(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def notice_block(notice) do
     tint = Kati.Screens.Restore.tint(notice.tone)
@@ -1265,11 +1265,11 @@ defmodule Kati.Screens.Restore do
   def tint(:info), do: Palette.ink_soft()
 
   @doc false
-  def notice_meta(nil), do: ~MOB"<Spacer size={0} />"
+  def notice_meta(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   def notice_meta(text), do: Kati.Screens.Restore.mono_line(text)
 
   @doc false
-  def notice_actions([]), do: ~MOB"<Spacer size={0} />"
+  def notice_actions([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def notice_actions(actions) do
     pills =
@@ -1420,7 +1420,7 @@ defmodule Kati.Screens.Restore do
   end
 
   @doc false
-  def field_action(nil), do: ~MOB"<Spacer size={0} />"
+  def field_action(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def field_action({label, tag}) do
     button = Kati.Screens.Restore.pill(label, tag)

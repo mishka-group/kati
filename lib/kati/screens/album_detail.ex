@@ -735,7 +735,7 @@ defmodule Kati.Screens.AlbumDetail do
   end
 
   @doc false
-  def dot(false), do: ~MOB"<Spacer size={0} />"
+  def dot(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def dot(true) do
     ~MOB"""

@@ -445,7 +445,7 @@ defmodule Kati.Screens.SeriesMeta do
   three, because on the board they are full.
   """
   @spec band([term()], String.t(), (map() -> map()), map()) :: map()
-  def band([], _title, _builder, _series), do: ~MOB"<Spacer size={0} />"
+  def band([], _title, _builder, _series), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def band(_rows, title, builder, series) do
     assigns = %{eyebrow: UI.eyebrow(title), content: builder.(series)}
@@ -540,7 +540,7 @@ defmodule Kati.Screens.SeriesMeta do
   def hero_art(seed \\ nil) do
     case seed && Kati.Design.Images.path(seed, {900, 620}) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       src ->
         ~MOB"""
@@ -788,7 +788,7 @@ defmodule Kati.Screens.SeriesMeta do
   def hours_label(_none), do: "—"
 
   @doc false
-  def ratings(%{ratings: []}), do: ~MOB"<Spacer size={0} />"
+  def ratings(%{ratings: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def ratings(s) do
     ~MOB"""
@@ -855,7 +855,7 @@ defmodule Kati.Screens.SeriesMeta do
   end
 
   @doc false
-  def rating_star(%{star?: false}), do: ~MOB"<Spacer size={0} />"
+  def rating_star(%{star?: false}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def rating_star(r) do
     ~MOB"""
@@ -951,7 +951,7 @@ defmodule Kati.Screens.SeriesMeta do
   def portrait(seed) do
     case Kati.Design.Images.poster(seed) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       src ->
         ~MOB"""
@@ -1071,7 +1071,7 @@ defmodule Kati.Screens.SeriesMeta do
   # for the same reason, which is `Kati.Locale.number/1`'s own rule about
   # figures in mono.
   @doc false
-  def price(nil), do: ~MOB"<Spacer size={0} />"
+  def price(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def price(value) do
     # `Kati.Locale.mono_face/1` about the VALUE and not a pinned `"mono"`: this
@@ -1097,7 +1097,7 @@ defmodule Kati.Screens.SeriesMeta do
   # drawLine and softens the bottom pixel row of every rule in the where-card.
   # See `Kati.Screens.Film.hairline/1` for the measurement.
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: MishkaSeparator.separator(color: Palette.hairline(), thickness: 1, render: :box)

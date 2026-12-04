@@ -154,7 +154,7 @@ defmodule Kati.Components.MishkaNotificationPreview do
   # The icon is a node as given; a string is drawn as text so a glyph reads
   # without an icon font, which is the same rule the Rating and Highlight ports
   # follow.
-  defp icon_node(nil, _props), do: ~MOB"<Spacer size={0} />"
+  defp icon_node(nil, _props), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   defp icon_node(icon, props) when is_binary(icon) do
     assigns = %{
@@ -170,7 +170,7 @@ defmodule Kati.Components.MishkaNotificationPreview do
 
   defp icon_node(nodes, _props), do: nodes
 
-  defp line_node(nil, _props), do: ~MOB"<Spacer size={0} />"
+  defp line_node(nil, _props), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   defp line_node(line, props) do
     assigns = %{
@@ -186,7 +186,7 @@ defmodule Kati.Components.MishkaNotificationPreview do
     """
   end
 
-  defp text(nil, _size, _color, _weight, _lines), do: ~MOB"<Spacer size={0} />"
+  defp text(nil, _size, _color, _weight, _lines), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   defp text(value, size, color, weight, lines, line_height \\ nil) do
     assigns = %{

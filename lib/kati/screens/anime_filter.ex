@@ -622,7 +622,7 @@ defmodule Kati.Screens.AnimeFilter do
   The title is the store's and is drawn as the store spells it; the note is
   `guess_reason/2`'s, already in the reader's language.
   """
-  def guess_card(nil, _fixed?), do: ~MOB"<Spacer size={0} />"
+  def guess_card(nil, _fixed?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def guess_card(item, fixed?) do
     tap = {self(), :fix_misclassified}
@@ -768,7 +768,7 @@ defmodule Kati.Screens.AnimeFilter do
     """
   end
 
-  def subchoice_block(_pick, _watches?), do: ~MOB"<Spacer size={0} />"
+  def subchoice_block(_pick, _watches?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # The two episode codes are interpolated rather than written into the msgid,
   # and both go through `Kati.Locale.ltr/1`. `E32` and `S2 E6` are the numbering

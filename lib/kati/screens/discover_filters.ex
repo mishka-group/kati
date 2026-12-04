@@ -323,7 +323,7 @@ defmodule Kati.Screens.DiscoverFilters do
   end
 
   @doc false
-  def count_text(nil), do: ~MOB"<Spacer size={0} />"
+  def count_text(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def count_text(line) do
     # `Kati.Locale.mono_face/0` rather than a hardcoded `"mono"`: `kati_mono.ttf`

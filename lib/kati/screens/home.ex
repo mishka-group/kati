@@ -745,7 +745,7 @@ defmodule Kati.Screens.Home do
   end
 
   @doc false
-  def badge(false), do: ~MOB"<Spacer size={0} />"
+  def badge(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def badge(true) do
     ~MOB"""
@@ -759,7 +759,7 @@ defmodule Kati.Screens.Home do
           border_width={2}
           border_color={Palette.card()}
         >
-          <Spacer size={0} />
+          <Box width={0} height={0} fill_width={false} />
         </MishkaActionIcon>
       </Column>
     </Box>
@@ -816,7 +816,7 @@ defmodule Kati.Screens.Home do
   it at somebody who follows nothing.
   """
   @spec new_this_week(map() | nil) :: map() | [map()]
-  def new_this_week(nil), do: ~MOB"<Spacer size={0} />"
+  def new_this_week(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def new_this_week(summary),
     do: [UI.eyebrow(gettext("New this week")), Kati.Screens.Home.hero(summary)]
@@ -904,7 +904,7 @@ defmodule Kati.Screens.Home do
   # The drawing's second line, which no column supplies — see the moduledoc.
   # Drawn when `drawn_hero/0` puts it back and omitted on every device.
   @doc false
-  def hero_sub(nil), do: ~MOB"<Spacer size={0} />"
+  def hero_sub(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hero_sub(text) do
     ~MOB"""
@@ -917,7 +917,7 @@ defmodule Kati.Screens.Home do
 
   # `last check 18:02`. Same story: nothing records when the watcher last swept.
   @doc false
-  def hero_checked(nil), do: ~MOB"<Spacer size={0} />"
+  def hero_checked(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hero_checked(text) do
     # `kati_mono.ttf` carries none of U+06F0–U+06F9, so `آخرین بررسی ۱۸:۰۲`
@@ -943,7 +943,7 @@ defmodule Kati.Screens.Home do
   # The 14pt gutter belongs to the stack, so a hero with no artwork to show
   # closes up rather than leaving a hole where three posters were.
   @doc false
-  def hero_posters([]), do: ~MOB"<Spacer size={0} />"
+  def hero_posters([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hero_posters(seeds) do
     ~MOB"""
@@ -1018,7 +1018,7 @@ defmodule Kati.Screens.Home do
   end
 
   @doc false
-  def poster_image(nil), do: ~MOB"<Spacer size={0} />"
+  def poster_image(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def poster_image(src) do
     ~MOB"""
@@ -1040,7 +1040,7 @@ defmodule Kati.Screens.Home do
   to remove.
   """
   @spec continue_watching([map()]) :: map() | [map()]
-  def continue_watching([]), do: ~MOB"<Spacer size={0} />"
+  def continue_watching([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def continue_watching(rows) do
     [UI.eyebrow(gettext("Continue watching")), Kati.Screens.Home.watch_cards(rows)]
@@ -1163,7 +1163,7 @@ defmodule Kati.Screens.Home do
   # — see the moduledoc. A real card carries the same fact as a bar and says
   # nothing it cannot source.
   @doc false
-  def watch_meta(nil), do: ~MOB"<Spacer size={0} />"
+  def watch_meta(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def watch_meta(meta) do
     # Board 01 sets this line in DM Mono and board 55 sets its own —
@@ -1231,7 +1231,7 @@ defmodule Kati.Screens.Home do
   def still(seed) do
     case Kati.Design.Images.card(seed) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       src ->
         ~MOB"""
@@ -1397,18 +1397,18 @@ defmodule Kati.Screens.Home do
   end
 
   @doc false
-  def dot(nil), do: ~MOB"<Spacer size={0} />"
+  def dot(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def dot(color) do
     ~MOB"""
     <MishkaActionIcon variant={:filled} size={6} shape={:circle} background={color}>
-      <Spacer size={0} />
+      <Box width={0} height={0} fill_width={false} />
     </MishkaActionIcon>
     """
   end
 
   @doc false
-  def tile_meta(nil), do: ~MOB"<Spacer size={0} />"
+  def tile_meta(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def tile_meta(meta) do
     # `شام ۱۹:۳۰` and `۲ مورد مانده` are what board 55 puts in this slot, both
@@ -1708,7 +1708,7 @@ defmodule Kati.Screens.Home do
   # `<Box fill_width height={1} background={color}>`, which is the node this
   # screen drew by hand, so every pixel row carries the full colour again.
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true) do
     ~MOB"""

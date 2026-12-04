@@ -21,7 +21,7 @@ defmodule Kati.UI.TmdbPrompt do
 
   @doc "Nothing when a key is usable; the block when it is not."
   @spec block(boolean() | nil) :: map()
-  def block(true), do: ~MOB"<Spacer size={0} />"
+  def block(true), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def block(_not_ready) do
     ~MOB"""
@@ -90,7 +90,7 @@ defmodule Kati.UI.TmdbPrompt do
   """
   @spec inline(boolean() | nil, map() | nil, boolean()) :: map()
   def inline(ready?, form, skipped?)
-  def inline(true, _form, _skipped?), do: ~MOB"<Spacer size={0} />"
+  def inline(true, _form, _skipped?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   def inline(_ready?, _form, true), do: Kati.UI.TmdbPrompt.skipped_note()
 
   def inline(_ready?, form, _skipped?) do
@@ -172,7 +172,7 @@ defmodule Kati.UI.TmdbPrompt do
   end
 
   @doc false
-  def form_error(nil), do: ~MOB"<Spacer size={0} />"
+  def form_error(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def form_error(error) when is_binary(error) do
     ~MOB"""
@@ -187,7 +187,7 @@ defmodule Kati.UI.TmdbPrompt do
   come back and paste; or it could not, with the address to type instead.
   """
   @spec opened_line(nil | :ok | :failed) :: map()
-  def opened_line(nil), do: ~MOB"<Spacer size={0} />"
+  def opened_line(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def opened_line(:ok),
     do:

@@ -219,7 +219,7 @@ defmodule Kati.Screens.Account do
   end
 
   @doc false
-  def wipe_notice(nil), do: ~MOB"<Spacer size={0} />"
+  def wipe_notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def wipe_notice(message) do
     ~MOB"""
@@ -680,7 +680,7 @@ defmodule Kati.Screens.Account do
   question goes to the string's own script, which answers `"mono"` for both of
   today's labels in English and Vazirmatn for both of them in Persian.
   """
-  def state_mark(""), do: ~MOB"<Spacer size={0} />"
+  def state_mark(""), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def state_mark(label) do
     ~MOB"""
@@ -855,7 +855,7 @@ defmodule Kati.Screens.Account do
   The 7% survives because `color` is an ARGB int: it is in the renderer's
   `@color_props` whitelist and an integer reaches `colorProp` untouched.
   """
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: MishkaSeparator.separator(color: Palette.hairline(), thickness: 1, render: :box)

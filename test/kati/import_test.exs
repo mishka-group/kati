@@ -706,7 +706,7 @@ defmodule Kati.ImportTest do
       job = Screen.job_for(%{path: path, name: "watched.csv"})
 
       assert job.conflict == nil
-      assert Screen.conflicts_band(job) == %{type: :spacer, children: [], props: %{size: 0}}
+      assert Screen.conflicts_band(job) == %{type: :box, children: [], props: %{width: 0, height: 0, fill_width: false}}
       assert %{type: :scroll} = Screen.content(%{job: job, result: nil})
     end
 

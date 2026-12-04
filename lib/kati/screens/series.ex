@@ -1265,7 +1265,7 @@ defmodule Kati.Screens.Series do
   just pressed.
   """
   @spec refusal(String.t() | nil) :: map()
-  def refusal(nil), do: ~MOB"<Spacer size={0} />"
+  def refusal(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def refusal(message) do
     assigns = %{message: message}
@@ -1392,7 +1392,7 @@ defmodule Kati.Screens.Series do
   named for the value and not for the word.
   """
   @spec status_chip(atom() | nil) :: map()
-  def status_chip(nil), do: ~MOB"<Spacer size={0} />"
+  def status_chip(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def status_chip(status) do
     assigns = %{label: Kati.Screens.Series.status_label(status)}
@@ -1871,7 +1871,7 @@ defmodule Kati.Screens.Series do
   three real actions rather than one refusing one.
   """
   @spec actions(map()) :: map()
-  def actions(%{episodes: []}), do: ~MOB"<Spacer size={0} />"
+  def actions(%{episodes: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def actions(s) do
     mark = {self(), :mark_next}
@@ -1937,7 +1937,7 @@ defmodule Kati.Screens.Series do
     """
   end
 
-  def title_actions(_drawn), do: ~MOB"<Spacer size={0} />"
+  def title_actions(_drawn), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # Chelekom's headless Action Icon. `shadow` is the prop that made it usable:
   # these two discs sit beside a 46pt ink button on paper, and with a flat fill
@@ -2301,7 +2301,7 @@ defmodule Kati.Screens.Series do
   end
 
   @doc false
-  def more_episodes(_tag, 0), do: ~MOB"<Spacer size={0} />"
+  def more_episodes(_tag, 0), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def more_episodes(tag, left) do
     label =

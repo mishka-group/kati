@@ -532,7 +532,7 @@ defmodule Kati.Screens.HomeDark do
   omitted section is a heading for nothing.
   """
   @spec new_this_week(map() | nil) :: map() | [map()]
-  def new_this_week(nil), do: ~MOB"<Spacer size={0} />"
+  def new_this_week(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def new_this_week(summary),
     do: [
@@ -601,7 +601,7 @@ defmodule Kati.Screens.HomeDark do
   # subscribed service to count down from and no column holds. Drawn when
   # `drawn_hero/0` puts it back and omitted on every device.
   @doc false
-  def hero_sub(nil), do: ~MOB"<Spacer size={0} />"
+  def hero_sub(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hero_sub(text) do
     ~MOB"""
@@ -615,7 +615,7 @@ defmodule Kati.Screens.HomeDark do
   # `last check 18:02`. Nothing records when the watcher last swept, so the
   # gutter goes with the line rather than leaving a hole beside the button.
   @doc false
-  def hero_checked(nil), do: ~MOB"<Spacer size={0} />"
+  def hero_checked(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hero_checked(text) do
     ~MOB"""
@@ -657,7 +657,7 @@ defmodule Kati.Screens.HomeDark do
   # The 14pt gutter belongs to the stack, so a hero whose posters were all
   # evicted closes up rather than leaving a hole where three of them were.
   @doc false
-  def hero_posters([]), do: ~MOB"<Spacer size={0} />"
+  def hero_posters([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hero_posters(seeds) do
     ~MOB"""
@@ -703,7 +703,7 @@ defmodule Kati.Screens.HomeDark do
   end
 
   @doc false
-  def poster_image(nil), do: ~MOB"<Spacer size={0} />"
+  def poster_image(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def poster_image(src) do
     ~MOB"""
@@ -721,7 +721,7 @@ defmodule Kati.Screens.HomeDark do
   emptiness and `Kati.Screens.Library.empty_state/0` owns it.
   """
   @spec continue_watching([map()]) :: map() | [map()]
-  def continue_watching([]), do: ~MOB"<Spacer size={0} />"
+  def continue_watching([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def continue_watching(rows) do
     [
@@ -825,7 +825,7 @@ defmodule Kati.Screens.HomeDark do
   # real card carries the progress it does know as the bar and says nothing it
   # cannot source.
   @doc false
-  def watch_meta(nil), do: ~MOB"<Spacer size={0} />"
+  def watch_meta(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def watch_meta(meta) do
     ~MOB"""
@@ -1008,7 +1008,7 @@ defmodule Kati.Screens.HomeDark do
   `height(1.dp)` pins the box, so the child draws nothing and measures nothing.
   Same rule, one invisible node.
   """
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true) do
     ~MOB"""

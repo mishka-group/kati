@@ -816,7 +816,7 @@ defmodule Kati.Screens.BackupDark do
 
   @doc false
   @spec notice_block(String.t() | nil) :: map()
-  def notice_block(nil), do: ~MOB"<Spacer size={0} />"
+  def notice_block(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def notice_block(text) do
     inner = SettingsList.note("info", text)

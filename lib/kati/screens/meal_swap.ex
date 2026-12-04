@@ -695,7 +695,7 @@ defmodule Kati.Screens.MealSwap do
   # the one every unmarked `Text` under it resolves to, so بهترین is set in
   # Vazirmatn without the component knowing anything about scripts.
   @doc false
-  def badge(nil), do: ~MOB"<Spacer size={0} />"
+  def badge(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def badge(label) do
     ~MOB"""

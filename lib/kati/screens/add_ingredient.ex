@@ -188,7 +188,7 @@ defmodule Kati.Screens.AddIngredient do
   the notice appears.
   """
   @spec save_notice(String.t() | nil) :: map()
-  def save_notice(nil), do: ~MOB"<Spacer size={0} />"
+  def save_notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def save_notice(message) do
     assigns = %{message: message}

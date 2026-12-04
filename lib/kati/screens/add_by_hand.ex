@@ -263,7 +263,7 @@ defmodule Kati.Screens.AddByHand do
   @doc false
   def marker(text, face \\ "sans")
 
-  def marker(nil, _face), do: ~MOB"<Spacer size={0} />"
+  def marker(nil, _face), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def marker(text, face) do
     assigns = %{text: text, face: face}
@@ -467,7 +467,7 @@ defmodule Kati.Screens.AddByHand do
   it says what leaving it empty costs.
   """
   @spec episodes(map()) :: map()
-  def episodes(%{kind: :movie}), do: ~MOB"<Spacer size={0} />"
+  def episodes(%{kind: :movie}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def episodes(assigns) do
     ~MOB"""
@@ -524,7 +524,7 @@ defmodule Kati.Screens.AddByHand do
   end
 
   @doc false
-  def error(nil), do: ~MOB"<Spacer size={0} />"
+  def error(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def error({title, body}) do
     assigns = %{title: title, body: body}

@@ -331,7 +331,7 @@ defmodule Kati.Screens.MonthGrid do
   and nothing at all for an empty month — a key to colours that are not on
   the page would be decoration.
   """
-  def legend([]), do: ~MOB"<Spacer size={0} />"
+  def legend([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def legend(sections) do
     items =
@@ -457,7 +457,7 @@ defmodule Kati.Screens.MonthGrid do
   end
 
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # `render: :box`: the component's default `:divider` is Material3's
   # antialiased `drawLine`, whose last pixel row lands lighter than the rule.

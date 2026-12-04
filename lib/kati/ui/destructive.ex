@@ -139,7 +139,7 @@ defmodule Kati.UI.Destructive do
   closed against.
   """
   @spec undo_bar(String.t() | nil, atom()) :: map()
-  def undo_bar(nil, _tag), do: ~MOB"<Spacer size={0} />"
+  def undo_bar(nil, _tag), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def undo_bar(sentence, tag) do
     assigns = %{sentence: sentence, tap: {self(), tag}}

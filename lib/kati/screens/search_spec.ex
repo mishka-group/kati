@@ -178,7 +178,7 @@ defmodule Kati.Screens.SearchSpec do
   @spec state_pill(atom()) :: map()
   def state_pill(key) do
     if Kati.Search.built?(key) do
-      ~MOB"<Spacer size={0} />"
+      ~MOB"<Box width={0} height={0} fill_width={false} />"
     else
       Kati.Screens.SearchSpec.not_yet_pill()
     end

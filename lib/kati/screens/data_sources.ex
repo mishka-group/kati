@@ -535,7 +535,7 @@ defmodule Kati.Screens.DataSources do
   secondary pill beside the primary one, so the way back is as plain as the
   way forward.
   """
-  def edit_actions(false, _save), do: ~MOB"<Spacer size={0} />"
+  def edit_actions(false, _save), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def edit_actions(true, save) do
     ~MOB"""
@@ -637,7 +637,7 @@ defmodule Kati.Screens.DataSources do
         gettext("A token of yours is stored. Kati searches with it.")
       )
 
-  def token_state(_saved?, _error), do: ~MOB"<Spacer size={0} />"
+  def token_state(_saved?, _error), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   Whether this device is holding a token of the reader's own.
@@ -694,7 +694,7 @@ defmodule Kati.Screens.DataSources do
   a word does not carry over to a live screen.
   """
   @spec wipe_confirm(boolean()) :: map()
-  def wipe_confirm(false), do: ~MOB"<Spacer size={0} />"
+  def wipe_confirm(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def wipe_confirm(true) do
     count = Sources.connected_count()
@@ -772,7 +772,7 @@ defmodule Kati.Screens.DataSources do
 
   @doc "What the wipe did, once it has been done."
   @spec wipe_notice(String.t() | nil) :: map()
-  def wipe_notice(nil), do: ~MOB"<Spacer size={0} />"
+  def wipe_notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def wipe_notice(message) do
     assigns = %{notice: Kati.UI.notice(message)}
@@ -975,7 +975,7 @@ defmodule Kati.Screens.DataSources do
   and hopes the reader notices two megabytes fewer is not much better.
   """
   @spec cache_notice(String.t() | nil) :: map()
-  def cache_notice(nil), do: ~MOB"<Spacer size={0} />"
+  def cache_notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def cache_notice(message) do
     assigns = %{message: message}

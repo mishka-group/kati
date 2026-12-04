@@ -1059,7 +1059,7 @@ defmodule Kati.Screens.RateEpisode do
   words describe, and the only one: a sheet that is not a rewatch has no
   earlier verdict to quote.
   """
-  def rewatch_block(%{rewatch?: false}, _expanded?), do: ~MOB"<Spacer size={0} />"
+  def rewatch_block(%{rewatch?: false}, _expanded?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def rewatch_block(%{previous: previous}, expanded?) do
     ~MOB"""
@@ -1315,7 +1315,7 @@ defmodule Kati.Screens.RateEpisode do
   invisible — both would look right on their own board.
   """
   @spec editor(atom(), map(), boolean()) :: map()
-  def editor(_key, _sheet, false), do: ~MOB"<Spacer size={0} />"
+  def editor(_key, _sheet, false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # `<Wrap>`, like screen 33's — board 144 draws these rows without a wrap,
   # because at the width it was drawn they fit on one line. The module's own
@@ -1416,7 +1416,7 @@ defmodule Kati.Screens.RateEpisode do
   moment a prior log exists, because the episode has plainly already been
   watched once, and the note has nothing left to tell that user.
   """
-  def info_note(%{rewatch?: true}), do: ~MOB"<Spacer size={0} />"
+  def info_note(%{rewatch?: true}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def info_note(_s) do
     body = [
@@ -1489,7 +1489,7 @@ defmodule Kati.Screens.RateEpisode do
   both swatches unconditionally because a board has no live state to collide
   with; a screen does.
   """
-  def spoiler_swatch(%{spoiler_safe?: true}), do: ~MOB"<Spacer size={0} />"
+  def spoiler_swatch(%{spoiler_safe?: true}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def spoiler_swatch(s) do
     eyebrow =
@@ -1829,7 +1829,7 @@ defmodule Kati.Screens.RateEpisode do
   meet it.
   """
   @spec refusal(String.t() | nil) :: map()
-  def refusal(nil), do: ~MOB"<Spacer size={0} />"
+  def refusal(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def refusal(message) do
     assigns = %{message: message}

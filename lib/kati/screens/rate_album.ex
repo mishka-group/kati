@@ -296,7 +296,7 @@ defmodule Kati.Screens.RateAlbum do
   the line adjacent to it and reachable without scrolling is the one below.
   """
   @spec notice(String.t() | nil) :: map()
-  def notice(nil), do: ~MOB"<Spacer size={0} />"
+  def notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def notice(message) do
     assigns = %{message: message}
@@ -435,7 +435,7 @@ defmodule Kati.Screens.RateAlbum do
 
   @doc "Where 33 has `replay · 2nd rewatch`: the same pill, a different glyph and noun."
   @spec plays_pill(String.t() | nil) :: map()
-  def plays_pill(nil), do: ~MOB"<Spacer size={0} />"
+  def plays_pill(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def plays_pill(line) do
     text = ~MOB"""
@@ -730,7 +730,7 @@ defmodule Kati.Screens.RateAlbum do
   *Nothing found* card.
   """
   @spec unrated_band(number() | nil) :: map()
-  def unrated_band(nil), do: ~MOB"<Spacer size={0} />"
+  def unrated_band(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def unrated_band(_rating) do
     ~MOB"""

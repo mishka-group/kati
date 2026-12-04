@@ -255,7 +255,7 @@ defmodule Kati.ScreenBackupTest do
       # handle into this phone's keystore that would not open on another one —
       # and the manifest counts the rows that had one. A backup that quietly
       # lost a column would look identical to one that kept it.
-      assert Backup.dropped_line(%{}).type == :spacer
+      assert Backup.dropped_line(%{}).type == :box
 
       drawn = Backup.dropped_line(%{"calendar_accounts.credentials_ref" => 2})
       assert drawn?(drawn, "calendar_accounts.credentials_ref")

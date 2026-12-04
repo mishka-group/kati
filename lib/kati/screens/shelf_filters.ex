@@ -594,7 +594,7 @@ defmodule Kati.Screens.ShelfFilters do
     """
   end
 
-  def ranges(%{decades: []}), do: ~MOB"<Spacer size={0} />"
+  def ranges(%{decades: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def ranges(assigns) do
     ~MOB"""
@@ -678,7 +678,7 @@ defmodule Kati.Screens.ShelfFilters do
     """
   end
 
-  def filters(%{facets: []}), do: ~MOB"<Spacer size={0} />"
+  def filters(%{facets: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def filters(assigns) do
     ~MOB"""

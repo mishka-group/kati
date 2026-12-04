@@ -1127,7 +1127,7 @@ defmodule Kati.Screens.Calendar do
         )
 
       :none ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
     end
   end
 
@@ -1641,7 +1641,7 @@ defmodule Kati.Screens.Calendar do
   # first version of this rendered three rows of text with no artwork and
   # nothing anywhere said why — the same silence that made a literal star
   # draw as empty space.
-  def member_poster(nil), do: ~MOB"<Spacer size={0} />"
+  def member_poster(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def member_poster(src) do
     ~MOB"""
@@ -1650,7 +1650,7 @@ defmodule Kati.Screens.Calendar do
   end
 
   @doc false
-  def poster_stack(%{posters: []}), do: ~MOB"<Spacer size={0} />"
+  def poster_stack(%{posters: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def poster_stack(%{posters: seeds}) do
     ~MOB"""
@@ -1662,7 +1662,7 @@ defmodule Kati.Screens.Calendar do
     """
   end
 
-  def poster_stack(_row), do: ~MOB"<Spacer size={0} />"
+  def poster_stack(_row), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc false
   def mini_poster(seed, index) do
@@ -1686,7 +1686,7 @@ defmodule Kati.Screens.Calendar do
   end
 
   @doc false
-  def mini_image(nil), do: ~MOB"<Spacer size={0} />"
+  def mini_image(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def mini_image(src) do
     ~MOB"""

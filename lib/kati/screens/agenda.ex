@@ -371,7 +371,7 @@ defmodule Kati.Screens.Agenda do
   # A poster only where the row has one — a followed show's. A row without
   # artwork closes the gap rather than reserving an empty 26pt slot.
   @doc false
-  def thumb(nil), do: ~MOB"<Spacer size={0} />"
+  def thumb(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def thumb(seed) do
     case Images.poster(seed) do
@@ -398,7 +398,7 @@ defmodule Kati.Screens.Agenda do
   `render: :box`. The default `:divider` is Material3's antialiased
   `drawLine`, whose last pixel row lands lighter than the 1px rule drawn.
   """
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true) do
     ~MOB"""

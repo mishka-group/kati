@@ -252,7 +252,7 @@ defmodule Kati.Components.MishkaListRow do
 
   defp spacer([], _gap), do: []
 
-  # A zero gap is no gap. `<Spacer size={0} />` is not nothing to the
+  # A zero gap is no gap. `<Box width={0} height={0} fill_width={false} />` is not nothing to the
   # renderer: a spacer with no positive size gets `weight: 1` from
   # `mobChildWeight`, so a zero gap beside the weighted text column took half
   # the row and squeezed the body. Kati's book-detail *Follow* row showed it —

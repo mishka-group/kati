@@ -129,7 +129,7 @@ defmodule Kati.Screens.LogWeight do
   sheet moves until there is something to say.
   """
   @spec save_notice(String.t() | nil) :: map()
-  def save_notice(nil), do: ~MOB"<Spacer size={0} />"
+  def save_notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def save_notice(message) do
     assigns = %{message: message}

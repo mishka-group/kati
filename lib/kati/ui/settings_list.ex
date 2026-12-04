@@ -240,7 +240,7 @@ defmodule Kati.UI.SettingsList do
   # draws the word **nil** under the heading, which is what screen 66 printed
   # under the first book anybody added without an author. Found on a device;
   # `Kati.ScreenNilTextTest` is the sweep that keeps it found.
-  def subtitle(nil, _style), do: ~MOB"<Spacer size={0} />"
+  def subtitle(nil, _style), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def subtitle(sub, :name) do
     ~MOB"""
@@ -411,7 +411,7 @@ defmodule Kati.UI.SettingsList do
   def drop_unset(node, key, _value), do: %{node | props: Map.delete(node.props, key)}
 
   @doc false
-  def trailing(nil), do: ~MOB"<Spacer size={0} />"
+  def trailing(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def trailing(node) do
     ~MOB"""
@@ -453,7 +453,7 @@ defmodule Kati.UI.SettingsList do
   row in a card has no rule, and a component whose entire job is to draw a line
   has no way to say "draw nothing".
   """
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true) do
     Kati.Components.MishkaSeparator.separator(
@@ -866,7 +866,7 @@ defmodule Kati.UI.SettingsList do
     [
       ~MOB"""
       <MishkaActionIcon variant={:filled} size={5} shape={:circle} background={color}>
-        <Spacer size={0} />
+        <Box width={0} height={0} fill_width={false} />
       </MishkaActionIcon>
       """,
       ~MOB"<Spacer size={5} />",

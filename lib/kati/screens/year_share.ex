@@ -151,7 +151,7 @@ defmodule Kati.Screens.YearShare do
   how the two pages came to disagree about one year.
   """
   @spec change_pill(map()) :: map()
-  def change_pill(%{change: nil}), do: ~MOB"<Spacer size={0} />"
+  def change_pill(%{change: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def change_pill(face) do
     falling? = Map.get(face, :direction) == :down
@@ -566,7 +566,7 @@ defmodule Kati.Screens.YearShare do
   nothing.
   """
   @spec top_face([map()], number()) :: map()
-  def top_face([], _titles_size), do: ~MOB"<Spacer size={0} />"
+  def top_face([], _titles_size), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def top_face(top, titles_size) do
     assigns = %{top: top, titles_size: titles_size}
@@ -602,7 +602,7 @@ defmodule Kati.Screens.YearShare do
   anybody points a Tuesday at.
   """
   @spec field_face([0..4], number()) :: map()
-  def field_face([], _label_size), do: ~MOB"<Spacer size={0} />"
+  def field_face([], _label_size), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def field_face(grid, label_size) do
     assigns = %{
@@ -744,7 +744,7 @@ defmodule Kati.Screens.YearShare do
   second one. Dropped when there is nothing to divide.
   """
   @spec hours_face_bars([term()], number()) :: map()
-  def hours_face_bars([], _label_size), do: ~MOB"<Spacer size={0} />"
+  def hours_face_bars([], _label_size), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hours_face_bars(breakdown, label_size) do
     assigns = %{
@@ -1039,7 +1039,7 @@ defmodule Kati.Screens.YearShare do
   def filename, do: "kati-year-" <> Integer.to_string(Kati.Time.today().year) <> ".png"
 
   @doc false
-  def refusal(nil), do: ~MOB"<Spacer size={0} />"
+  def refusal(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def refusal(message) do
     assigns = %{message: message}

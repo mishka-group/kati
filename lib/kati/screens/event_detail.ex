@@ -546,7 +546,7 @@ defmodule Kati.Screens.EventDetail do
   end
 
   @doc false
-  def note(nil), do: ~MOB"<Spacer size={0} />"
+  def note(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def note(line) do
     ~MOB"""
@@ -567,7 +567,7 @@ defmodule Kati.Screens.EventDetail do
   something that failed to render.
   """
   @spec sections_row([{String.t(), boolean()}]) :: map()
-  def sections_row([]), do: ~MOB"<Spacer size={0} />"
+  def sections_row([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def sections_row(sections) do
     ~MOB"""
@@ -636,7 +636,7 @@ defmodule Kati.Screens.EventDetail do
   end
 
   @doc false
-  def fields(%{fields: []}), do: ~MOB"<Spacer size={0} />"
+  def fields(%{fields: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def fields(event) do
     last = length(event.fields) - 1
@@ -748,7 +748,7 @@ defmodule Kati.Screens.EventDetail do
   # its own row. Drawn as nothing rather than as an empty value, so the title
   # and sub-line keep the full width they would have had.
   @doc false
-  def trailing(nil), do: ~MOB"<Spacer size={0} />"
+  def trailing(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # DM Mono only while the value is ASCII. `kati_mono.ttf` carries no Persian
   # glyph, so `۱ ساعت ۳۰ دقیقه` set in it is handed to Android's own substitute
@@ -795,7 +795,7 @@ defmodule Kati.Screens.EventDetail do
   inside a `Box` already pinned to `fill_width` and `height: 1`. It measures
   nothing new and paints nothing at all.
   """
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: MishkaSeparator.separator(render: :box, color: Palette.hairline(), thickness: 1)
@@ -807,7 +807,7 @@ defmodule Kati.Screens.EventDetail do
   # clash card is a heading for an absence. A stored event has no clash — see
   # the moduledoc on why an uncomputed one is worse than none — so both go.
   @doc false
-  def clash(%{clash: nil}), do: ~MOB"<Spacer size={0} />"
+  def clash(%{clash: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def clash(event) do
     clash = event.clash
@@ -902,7 +902,7 @@ defmodule Kati.Screens.EventDetail do
   # `missing/0`, which has nothing to delete.
   @doc false
   def delete(event) do
-    if writable?(event), do: delete_bar(event), else: ~MOB"<Spacer size={0} />"
+    if writable?(event), do: delete_bar(event), else: ~MOB"<Box width={0} height={0} fill_width={false} />"
   end
 
   defp delete_bar(event) do

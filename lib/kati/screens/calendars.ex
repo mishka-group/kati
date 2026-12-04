@@ -499,7 +499,7 @@ defmodule Kati.Screens.Calendars do
   def swatch(color) do
     ~MOB"""
     <MishkaActionIcon variant={:filled} size={12} corner_radius={4} background={color}>
-      <Spacer size={0} />
+      <Box width={0} height={0} fill_width={false} />
     </MishkaActionIcon>
     """
   end

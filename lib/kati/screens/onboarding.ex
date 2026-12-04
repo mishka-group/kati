@@ -691,7 +691,7 @@ defmodule Kati.Screens.Onboarding do
   def art(p) do
     case Kati.Design.Images.poster(p.seed) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       src ->
         ~MOB"""

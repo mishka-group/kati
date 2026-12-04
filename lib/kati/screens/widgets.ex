@@ -855,7 +855,7 @@ defmodule Kati.Screens.Widgets do
             shape={:circle}
             background={Kati.Theme.accent()}
           >
-            <Spacer size={0} />
+            <Box width={0} height={0} fill_width={false} />
           </MishkaActionIcon>
         </MishkaActionIcon>
         <Spacer size={12} />
@@ -914,7 +914,7 @@ defmodule Kati.Screens.Widgets do
   renderer's `@color_props` whitelist and an integer reaches `colorProp`
   untouched.
   """
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: MishkaSeparator.separator(color: Palette.hairline(), thickness: 1, render: :box)

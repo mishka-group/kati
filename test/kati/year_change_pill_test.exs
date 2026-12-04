@@ -26,7 +26,7 @@ defmodule Kati.YearChangePillTest do
     test "no pill is drawn at all" do
       drawn = inspect(Stats.change_pill(%{change: nil, rising?: true}), limit: :infinity)
 
-      assert drawn == inspect(%{type: :spacer, children: [], props: %{size: 0}})
+      assert drawn == inspect(%{type: :box, children: [], props: %{width: 0, fill_width: false, height: 0}})
     end
 
     test "and nothing on it is a percentage" do

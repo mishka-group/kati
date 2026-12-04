@@ -389,7 +389,7 @@ defmodule Kati.Screens.Import do
   @spec result_notice(String.t() | nil, boolean()) :: map()
   def result_notice(message, committed? \\ false)
 
-  def result_notice(nil, _committed?), do: ~MOB"<Spacer size={0} />"
+  def result_notice(nil, _committed?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def result_notice(message, true), do: Kati.UI.ImportChrome.done_notice(message)
 
@@ -535,7 +535,7 @@ defmodule Kati.Screens.Import do
   # The green tick means *this file was read*, so it cannot be drawn beside a
   # file that is not there.
   @doc false
-  def file_tick(%{columns: []}), do: ~MOB"<Spacer size={0} />"
+  def file_tick(%{columns: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def file_tick(_job),
     do: Kati.UI.symbol("check_circle", size: 20, color: Kati.Theme.green(), fill: true)
@@ -690,7 +690,7 @@ defmodule Kati.Screens.Import do
   def map_glyph(other), do: other
 
   @doc false
-  def map_note(%{note: nil}), do: ~MOB"<Spacer size={0} />"
+  def map_note(%{note: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def map_note(row) do
     ~MOB"""
@@ -755,7 +755,7 @@ defmodule Kati.Screens.Import do
   # above it is already the sentence telling them to pick one. Two sentences
   # saying that, one of them under a heading promising a plan, is worse than one.
   @doc false
-  def outcome_eyebrow(%{outcome: []}), do: ~MOB"<Spacer size={0} />"
+  def outcome_eyebrow(%{outcome: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def outcome_eyebrow(_job), do: UI.eyebrow(gettext("What will happen"))
 
@@ -845,7 +845,7 @@ defmodule Kati.Screens.Import do
   nothing, which is the ordinary case.
   """
   @spec conflicts_band(map()) :: map()
-  def conflicts_band(%{conflict: nil}), do: ~MOB"<Spacer size={0} />"
+  def conflicts_band(%{conflict: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def conflicts_band(job) do
     assigns = %{
@@ -1084,7 +1084,7 @@ defmodule Kati.Screens.Import do
   and a component whose whole job is to draw a line cannot be asked to draw
   none.
   """
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: MishkaSeparator.separator(color: Palette.hairline(), thickness: 1, render: :box)

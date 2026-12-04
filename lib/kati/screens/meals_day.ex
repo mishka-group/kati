@@ -584,7 +584,7 @@ defmodule Kati.Screens.MealsDay do
   # substitute face beside a Persian chip label set in Vazirmatn. Asking the
   # STRING keeps the drawn day's `"5"` in DM Mono exactly as it is.
   @doc false
-  def chip_count(nil), do: ~MOB"<Spacer size={0} />"
+  def chip_count(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def chip_count(count) do
     ~MOB"""
@@ -734,7 +734,7 @@ defmodule Kati.Screens.MealsDay do
   @doc false
   def check(state, tap \\ nil)
 
-  def check(:none, _tap), do: ~MOB"<Spacer size={0} />"
+  def check(:none, _tap), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def check(:eaten, _tap) do
     ~MOB"""
@@ -861,7 +861,7 @@ defmodule Kati.Screens.MealsDay do
   # The eyebrow labels the row beneath it, so it goes when that row goes. A
   # heading over nothing is worse than no heading.
   @doc false
-  def collapse_eyebrow(%{collapsed: nil}), do: ~MOB"<Spacer size={0} />"
+  def collapse_eyebrow(%{collapsed: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def collapse_eyebrow(_day),
     do: Kati.Screens.MealsDay.muted_eyebrow(gettext("Collapse meals"))
@@ -872,7 +872,7 @@ defmodule Kati.Screens.MealsDay do
   # (#97). The glyph does not flip with the state: the drawing draws it
   # pointing down, and the drawing is the resting screen.
   @doc false
-  def collapsed(%{collapsed: nil}), do: ~MOB"<Spacer size={0} />"
+  def collapsed(%{collapsed: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def collapsed(day) do
     collapsed = day.collapsed
@@ -923,7 +923,7 @@ defmodule Kati.Screens.MealsDay do
   # not Plus Jakarta's and a paragraph measured against the Latin drawing sets
   # its Persian twin too tight to read.
   @doc false
-  def note(%{note: nil}), do: ~MOB"<Spacer size={0} />"
+  def note(%{note: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def note(day) do
     ~MOB"""

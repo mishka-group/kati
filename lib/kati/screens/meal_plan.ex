@@ -647,7 +647,7 @@ defmodule Kati.Screens.MealPlan do
     """
   end
 
-  def pip(_), do: ~MOB"<Spacer size={0} />"
+  def pip(_), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc false
   def legend do
@@ -916,7 +916,7 @@ defmodule Kati.Screens.MealPlan do
   # The colour stays the drawing's `rgba(26,25,23,.07)`; the component's own
   # `:border` default would repaint every hairline in the theme's token.
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: MishkaSeparator.separator(color: Palette.hairline(), thickness: 1, render: :box)

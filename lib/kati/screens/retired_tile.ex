@@ -518,8 +518,10 @@ defmodule Kati.Screens.RetiredTile do
 
   The 13pt gap under it belongs to this block rather than to the card, so a
   subject with no paragraph does not open the card with a stripe of air. A
-  `Spacer size={0}` rather than an empty list, which is the shape
+  zero-size `Box` rather than an empty list, which is the shape
   `Kati.Screens.Health.next_meal/1` uses for a block that has retired itself.
+  Not `<Spacer size={0} />`: a spacer with no positive size is given
+  `weight: 1` by the renderer and takes a Row's free width.
 
   No `max_lines`: this is the explanation, and the whole sheet is here to
   deliver it.
@@ -532,7 +534,7 @@ defmodule Kati.Screens.RetiredTile do
   costs only the air it needs.
   """
   @spec why(String.t() | nil) :: map()
-  def why(nil), do: ~MOB"<Spacer size={0} />"
+  def why(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def why(text) do
     ~MOB"""
@@ -627,7 +629,7 @@ defmodule Kati.Screens.RetiredTile do
   is the behaviour 42 documents for that `nil`.
   """
   @spec instead(map() | nil) :: map()
-  def instead(nil), do: ~MOB"<Spacer size={0} />"
+  def instead(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def instead(row) do
     card =

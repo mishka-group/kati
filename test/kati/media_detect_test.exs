@@ -449,7 +449,7 @@ defmodule Kati.MediaDetectTest do
     end
 
     test "the Now playing card and the decision are dropped when there are none" do
-      spacer = %{type: :spacer, children: [], props: %{size: 0}}
+      spacer = %{type: :box, children: [], props: %{width: 0, height: 0, fill_width: false}}
 
       assert AutoDetect.playing_band(%{now_playing: nil}) == spacer
       assert AutoDetect.decision_band(%{decision: nil}) == spacer

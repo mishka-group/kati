@@ -160,7 +160,7 @@ defmodule Kati.Screens.MealsToday do
   With no plan the page already says so; with a plan and nothing tomorrow there
   is no card, rather than the drawing's *Soak the oats*.
   """
-  def tomorrow_block(%{tomorrow: nil}), do: ~MOB"<Spacer size={0} />"
+  def tomorrow_block(%{tomorrow: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def tomorrow_block(%{tomorrow: %{sample?: true}}) do
     ~MOB"""
@@ -930,7 +930,7 @@ defmodule Kati.Screens.MealsToday do
   @doc false
   def segment(share, _tone) when share == 0 do
     ~MOB"""
-    <Spacer size={0} />
+    <Box width={0} height={0} fill_width={false} />
     """
   end
 

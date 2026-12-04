@@ -1604,7 +1604,7 @@ defmodule Kati.Screens.Search do
   end
 
   @doc false
-  def panel_note(nil), do: ~MOB"<Spacer size={0} />"
+  def panel_note(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def panel_note(note) do
     assigns = %{note: note}
@@ -2763,7 +2763,7 @@ defmodule Kati.Screens.Search do
   end
 
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   # `MishkaSeparator` rather than a hand-rolled Box, and `render: :box` rather
   # than the component's `:divider` default.
   #

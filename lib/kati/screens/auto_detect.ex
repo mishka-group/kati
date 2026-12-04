@@ -509,7 +509,7 @@ defmodule Kati.Screens.AutoDetect do
   Nothing when access is granted.
   """
   @spec access_notice(atom()) :: map()
-  def access_notice(:granted), do: ~MOB"<Spacer size={0} />"
+  def access_notice(:granted), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def access_notice(_not_granted) do
     ~MOB"""
@@ -796,7 +796,7 @@ defmodule Kati.Screens.AutoDetect do
   board is a drawing of.
   """
   @spec playing_band(map()) :: map()
-  def playing_band(%{now_playing: nil}), do: ~MOB"<Spacer size={0} />"
+  def playing_band(%{now_playing: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def playing_band(d) do
     assigns = %{
@@ -820,7 +820,7 @@ defmodule Kati.Screens.AutoDetect do
   no decision to draw.
   """
   @spec decision_band(map()) :: map()
-  def decision_band(%{decision: nil}), do: ~MOB"<Spacer size={0} />"
+  def decision_band(%{decision: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def decision_band(d) do
     assigns = %{
@@ -878,7 +878,7 @@ defmodule Kati.Screens.AutoDetect do
   def row_tap(_row), do: nil
 
   @doc false
-  def control(nil), do: ~MOB"<Spacer size={0} />"
+  def control(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   def control(:chevron), do: SettingsList.chevron()
 
   @doc false
@@ -931,7 +931,7 @@ defmodule Kati.Screens.AutoDetect do
   writes both a watch and an alias that will keep being wrong.
   """
   @spec suggestion_row([map()], boolean()) :: map()
-  def suggestion_row([], _live?), do: ~MOB"<Spacer size={0} />"
+  def suggestion_row([], _live?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def suggestion_row(suggestions, live?) do
     assigns = %{

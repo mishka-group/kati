@@ -939,7 +939,7 @@ defmodule Kati.Screens.Books do
   so the 10.5 count still sits on the 12.5 label's centre line and the group is
   centred in the 32.
 
-  A chip with **no** count used to carry a `<Spacer size={0} />` where the
+  A chip with **no** count used to carry a `<Box width={0} height={0} fill_width={false} />` where the
   number would go; now `trailing` is `nil` and the port emits no slot at all.
   `Spacer(Modifier.size(0.dp))` measures 0x0, so the two are the same width.
   """
@@ -1147,7 +1147,7 @@ defmodule Kati.Screens.Books do
   def artwork(book) do
     case Sample.cover(book.seed) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       src ->
         ~MOB"""
@@ -1168,7 +1168,7 @@ defmodule Kati.Screens.Books do
 
   Both ends are on the shelf at once: screen 20 draws two covers at 100%
   (*Field Notes*, *Low Water*) and two at 0% (*Marram Grass*, *The Warden*).
-  This file used to guard them by hand with a pair of `<Spacer size={0} />`
+  This file used to guard them by hand with a pair of `<Box width={0} height={0} fill_width={false} />`
   clauses; the component omits the node instead, which is the same nothing and
   keeps a zero `weight` off the wire on the `1.0 - fraction` side too.
   """

@@ -230,7 +230,7 @@ defmodule Kati.Screens.OnboardingLoudness do
   end
 
   @doc false
-  def tick(false), do: ~MOB"<Spacer size={0} />"
+  def tick(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   def tick(true), do: Kati.UI.symbol("check", size: 18, color: Palette.on_ink())
 
   @doc """
@@ -266,7 +266,7 @@ defmodule Kati.Screens.OnboardingLoudness do
     """
   end
 
-  def quiet_note(_other), do: ~MOB"<Spacer size={0} />"
+  def quiet_note(_other), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   Where Continue goes, which is the whole of what this step decides.

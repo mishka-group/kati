@@ -323,7 +323,7 @@ defmodule Kati.Screens.QuickAddExpense do
   reason other than the message arriving.
   """
   @spec save_notice(String.t() | nil) :: term()
-  def save_notice(nil), do: ~MOB"<Spacer size={0} />"
+  def save_notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def save_notice(message) when is_binary(message) do
     # The message itself is `Kati.Write.message/1`'s and arrives translated —

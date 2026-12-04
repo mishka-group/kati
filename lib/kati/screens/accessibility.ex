@@ -564,7 +564,7 @@ defmodule Kati.Screens.Accessibility do
   @doc """
   The rule between two rows, a step darker once contrast is on.
   """
-  def hairline(false, _contrast?), do: ~MOB"<Spacer size={0} />"
+  def hairline(false, _contrast?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true, contrast?) do
     color = if contrast?, do: Palette.track_ink(), else: Palette.hairline()

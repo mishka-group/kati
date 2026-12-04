@@ -63,7 +63,7 @@ defmodule Kati.TmdbTokenFieldTest do
 
   describe "what the reader is told" do
     test "where to get a token, said once under the card rather than twice" do
-      assert %{type: :spacer} = DataSources.token_state(false, nil)
+      assert %{type: :box} = DataSources.token_state(false, nil)
 
       drawn = inspect(DataSources.tmdb("", false, nil, 0), limit: :infinity)
       [_before | once] = String.split(drawn, "themoviedb.org")

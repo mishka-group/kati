@@ -460,7 +460,7 @@ defmodule Kati.Screens.BackupLarge do
 
   @doc "The size of the last saved backup on its own line, or nothing when no size was measured."
   @spec size_line(String.t() | nil) :: map()
-  def size_line(nil), do: ~MOB"<Spacer size={0} />"
+  def size_line(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def size_line(size) do
     ~MOB"""

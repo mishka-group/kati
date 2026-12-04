@@ -1136,7 +1136,7 @@ defmodule Kati.Screens.Film do
   def hero_art(f) do
     case Kati.Design.Images.poster(f.seed) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       src ->
         ~MOB"""
@@ -1465,7 +1465,7 @@ defmodule Kati.Screens.Film do
   end
 
   @doc "The card's own sign that it opens something: a chevron when it has a tap."
-  def card_chevron(nil), do: ~MOB"<Spacer size={0} />"
+  def card_chevron(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def card_chevron(_tap) do
     ~MOB"""
@@ -1838,7 +1838,7 @@ defmodule Kati.Screens.Film do
   adopted the component.
   """
   @spec hairline(boolean()) :: map()
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true) do
     ~MOB"""
@@ -2495,7 +2495,7 @@ defmodule Kati.Screens.Film do
     """
   end
 
-  def remove_confirm(_f, _asking?, _error), do: ~MOB"<Spacer size={0} />"
+  def remove_confirm(_f, _asking?, _error), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   What gets shared: the title, the year, and where it can be watched.

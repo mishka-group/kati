@@ -1062,7 +1062,7 @@ defmodule Kati.Screens.Nutrition do
   end
 
   @doc false
-  def macro_gap(false), do: ~MOB"<Spacer size={0} />"
+  def macro_gap(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   def macro_gap(true), do: ~MOB"<Spacer size={13} />"
 
   # A 14pt frame holding two centred layers: the 8pt bar, and the 14pt tick
@@ -1098,7 +1098,7 @@ defmodule Kati.Screens.Nutrition do
   # a macro nobody has eaten any of asks it on the first morning.
   def fill(amount, _tone) when amount == 0 do
     ~MOB"""
-    <Spacer size={0} />
+    <Box width={0} height={0} fill_width={false} />
     """
   end
 

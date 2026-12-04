@@ -548,7 +548,7 @@ defmodule Kati.Screens.UpNext do
     """
   end
 
-  def empty_card(_queue), do: ~MOB"<Spacer size={0} />"
+  def empty_card(_queue), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   A library whose shows are all paused.
@@ -1107,7 +1107,7 @@ defmodule Kati.Screens.UpNext do
   # paused* under it told a fresh install, which has no shelf at all, that its
   # shelf was paused.
   @doc false
-  def hero(%{empty?: true}), do: ~MOB"<Spacer size={0} />"
+  def hero(%{empty?: true}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hero(%{hero: nil}) do
     ~MOB"""
@@ -1225,7 +1225,7 @@ defmodule Kati.Screens.UpNext do
   def hero_art(seed) do
     case seed && Kati.Design.Images.path(seed, {700, 400}) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       src ->
         ~MOB"""
@@ -1250,9 +1250,9 @@ defmodule Kati.Screens.UpNext do
   The drawing's own 0.62 takes the middle clause, so frame 10 is unchanged.
   """
   @spec progress(float() | nil) :: map()
-  def progress(nil), do: ~MOB"<Spacer size={0} />"
+  def progress(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
-  def progress(fraction) when fraction <= 0.0, do: ~MOB"<Spacer size={0} />"
+  def progress(fraction) when fraction <= 0.0, do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def progress(fraction) do
     assigns = %{value: min(fraction, 1.0)}
@@ -1277,11 +1277,11 @@ defmodule Kati.Screens.UpNext do
   queue (#49) died on a heading over a section it does not have.
   """
   @spec cold_eyebrow(String.t() | nil) :: map()
-  def cold_eyebrow(nil), do: ~MOB"<Spacer size={0} />"
+  def cold_eyebrow(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   def cold_eyebrow(label), do: Kati.UI.Eyebrow.quiet(label)
 
   @doc false
-  def ready_section(%{ready_label: nil}), do: ~MOB"<Spacer size={0} />"
+  def ready_section(%{ready_label: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def ready_section(q) do
     assigns = %{eyebrow: UI.eyebrow(q.ready_label), rows: ready(q)}

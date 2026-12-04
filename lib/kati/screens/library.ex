@@ -751,7 +751,7 @@ defmodule Kati.Screens.Library do
   list's end is reached, and this is the same request for a reader who would
   rather tap.
   """
-  def more_row(false), do: ~MOB"<Spacer size={0} />"
+  def more_row(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def more_row(true) do
     assigns = %{label: gettext("Show more")}
@@ -1341,7 +1341,7 @@ defmodule Kati.Screens.Library do
   end
 
   @doc false
-  def tile_count(nil), do: ~MOB"<Spacer size={0} />"
+  def tile_count(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def tile_count(count) do
     ~MOB"""
@@ -1946,10 +1946,10 @@ defmodule Kati.Screens.Library do
     """
   end
 
-  def pick_mark(_shelf_tile), do: ~MOB"<Spacer size={0} />"
+  def pick_mark(_shelf_tile), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc false
-  def pick_glyph(nil), do: ~MOB"<Spacer size={0} />"
+  def pick_glyph(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   def pick_glyph(glyph), do: Kati.UI.symbol(glyph, size: 15, color: Palette.on_ink())
 
   @doc """
@@ -2031,7 +2031,7 @@ defmodule Kati.Screens.Library do
   def artwork(item) do
     case Kati.Design.Images.poster(item[:seed]) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       src ->
         ~MOB"""

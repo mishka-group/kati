@@ -1254,7 +1254,7 @@ defmodule Kati.Screens.BookDetail do
     )
   end
 
-  defp note_error_line(nil), do: ~MOB"<Spacer size={0} />"
+  defp note_error_line(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   defp note_error_line(message) do
     ~MOB"""

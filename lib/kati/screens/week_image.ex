@@ -730,7 +730,7 @@ defmodule Kati.Screens.WeekImage do
   only where they have to. The arity-1 call asks the string, and `~` is ASCII.
   """
   @spec approx(boolean()) :: map()
-  def approx(false), do: ~MOB"<Spacer size={0} />"
+  def approx(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def approx(true) do
     ~MOB"""

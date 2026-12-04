@@ -796,7 +796,7 @@ defmodule Kati.Screens.Health do
   end
 
   @doc false
-  def meals_pill_or_nothing(nil), do: ~MOB"<Spacer size={0} />"
+  def meals_pill_or_nothing(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def meals_pill_or_nothing(label), do: meals_pill(label)
 
@@ -976,7 +976,7 @@ defmodule Kati.Screens.Health do
   # bar the same way.
   @doc false
   def macro_segment(share, _tone) when share == 0 do
-    ~MOB"<Spacer size={0} />"
+    ~MOB"<Box width={0} height={0} fill_width={false} />"
   end
 
   def macro_segment(share, tone) do
@@ -1028,11 +1028,13 @@ defmodule Kati.Screens.Health do
   end
 
   # Nothing left to eat today draws nothing at all — see `next_meal_row/2`. A
-  # `Spacer size={0}` rather than an empty list, which is the shape
+  # zero-size `Box` rather than an empty list, which is the shape
   # `Kati.Screens.Subscriptions.suggestion/2` uses for a block that has retired
-  # itself.
+  # itself. Not `<Spacer size={0} />`: the renderer gives a spacer with no
+  # positive size `weight: 1`, so an "empty" Spacer in a Row takes the free
+  # width and squeezes its siblings.
   @doc false
-  def next_meal(nil), do: ~MOB"<Spacer size={0} />"
+  def next_meal(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def next_meal(m) do
     # Not `:open_meals`, which is the grid tile's — see `tile_tap/1`. Both open

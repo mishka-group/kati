@@ -110,7 +110,7 @@ defmodule Kati.Screens.DropSheet do
   The export's single frame shows the action row **and** the dark undo pill
   together. That was first read as one frame holding two moments and answered
   by drawing only the first: `dropped?` started `false` and the pill was a
-  `Spacer size={0}` until the tap. That reading gave away the thing the board
+  zero-size `Box` until the tap. That reading gave away the thing the board
   is actually for. Its caption is not describing a layout — it is making a
   promise: *"nothing here is unrecoverable."* A promise that only becomes
   visible after the irreversible-feeling tap is not a promise, and the one
@@ -795,7 +795,7 @@ defmodule Kati.Screens.DropSheet do
   not been.
   """
   @spec refusal(String.t() | nil) :: map()
-  def refusal(nil), do: ~MOB"<Spacer size={0} />"
+  def refusal(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def refusal(message) do
     assigns = %{message: message}
@@ -959,7 +959,7 @@ defmodule Kati.Screens.DropSheet do
   it is how they set a position if the ticks never recorded one.
   """
   @spec position_card(map()) :: map()
-  def position_card(%{kind: :movie}), do: ~MOB"<Spacer size={0} />"
+  def position_card(%{kind: :movie}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def position_card(%{season: s, episode: e} = sheet) when is_nil(s) or is_nil(e),
     do: position_body(pgettext("a drop captured before any episode", "Not started"), sheet)

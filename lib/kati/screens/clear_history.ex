@@ -318,7 +318,7 @@ defmodule Kati.Screens.ClearHistory do
   end
 
   @doc false
-  def done(nil), do: ~MOB"<Spacer size={0} />"
+  def done(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def done(cleared) do
     # `ngettext/4` rather than the interpolation that stood here. `"Cleared
@@ -426,7 +426,7 @@ defmodule Kati.Screens.ClearHistory do
     """
   end
 
-  def confirm(_resting, _counts), do: ~MOB"<Spacer size={0} />"
+  def confirm(_resting, _counts), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc false
   def confirm_buttons do

@@ -152,7 +152,7 @@ defmodule Kati.Screens.NewPlan do
   end
 
   @doc false
-  def error_line(nil), do: ~MOB"<Spacer size={0} />"
+  def error_line(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def error_line(message) do
     assigns = %{message: message}

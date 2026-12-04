@@ -685,7 +685,7 @@ defmodule Kati.Screens.QuickAdd do
   """
   def when_picker(%{draft: %{read: %{} = read}} = assigns) do
     if Map.get(assigns, :filed_as) == :note do
-      ~MOB"<Spacer size={0} />"
+      ~MOB"<Box width={0} height={0} fill_width={false} />"
     else
       today = Kati.Time.today()
 
@@ -743,7 +743,7 @@ defmodule Kati.Screens.QuickAdd do
     end
   end
 
-  def when_picker(_assigns), do: ~MOB"<Spacer size={0} />"
+  def when_picker(_assigns), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # A day or an hour. On this page the chips sit on the page itself rather
   # than on a card, so an unpicked one is a card-white pill with a soft lift.
@@ -801,7 +801,7 @@ defmodule Kati.Screens.QuickAdd do
     """
   end
 
-  def title_picker(_assigns), do: ~MOB"<Spacer size={0} />"
+  def title_picker(_assigns), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc false
   def title_choice(title, picked?) do
@@ -1093,7 +1093,7 @@ defmodule Kati.Screens.QuickAdd do
   end
 
   @doc false
-  def refusal(nil), do: ~MOB"<Spacer size={0} />"
+  def refusal(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def refusal(message) do
     assigns = %{message: message}
@@ -1106,7 +1106,7 @@ defmodule Kati.Screens.QuickAdd do
     """
   end
 
-  def field(%{query: []}), do: ~MOB"<Spacer size={0} />"
+  def field(%{query: []}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def field(draft) do
     ~MOB"""
@@ -1190,7 +1190,7 @@ defmodule Kati.Screens.QuickAdd do
   end
 
   @doc false
-  def caret(false), do: ~MOB"<Spacer size={0} />"
+  def caret(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def caret(true) do
     ~MOB"""

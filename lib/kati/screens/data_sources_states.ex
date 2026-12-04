@@ -427,7 +427,7 @@ defmodule Kati.Screens.DataSourcesStates do
   def dot(colour) do
     ~MOB"""
     <MishkaActionIcon variant={:filled} size={7} shape={:circle} background={colour}>
-      <Spacer size={0} />
+      <Box width={0} height={0} fill_width={false} />
     </MishkaActionIcon>
     """
   end

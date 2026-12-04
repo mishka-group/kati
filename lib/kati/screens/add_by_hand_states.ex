@@ -330,7 +330,7 @@ defmodule Kati.Screens.AddByHandStates do
   end
 
   @doc false
-  def glyph(nil, _on?), do: ~MOB"<Spacer size={0} />"
+  def glyph(nil, _on?), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def glyph(icon, on?) do
     assigns = %{icon: icon, on?: on?}

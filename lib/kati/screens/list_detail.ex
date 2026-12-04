@@ -333,7 +333,7 @@ defmodule Kati.Screens.ListDetail do
     """
   end
 
-  def naming(_resting), do: ~MOB"<Spacer size={0} />"
+  def naming(_resting), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   The failure, where board 335 hangs it: on the page, under what it failed to
@@ -343,7 +343,7 @@ defmodule Kati.Screens.ListDetail do
   def error_note(%{error: message}) when is_binary(message),
     do: SettingsList.note("error", message)
 
-  def error_note(_none), do: ~MOB"<Spacer size={0} />"
+  def error_note(_none), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   Every row, or the empty card for the kind of list this is.
@@ -485,7 +485,7 @@ defmodule Kati.Screens.ListDetail do
   sit under 1 without widening."*
   """
   @spec rank(String.t() | nil) :: term()
-  def rank(nil), do: ~MOB"<Spacer size={0} />"
+  def rank(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def rank(number) do
     assigns = %{number: number}

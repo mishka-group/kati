@@ -572,7 +572,7 @@ defmodule Kati.Screens.Lists do
   # claim, and it softens the bottom pixel row of every rule in the kept card.
   # See `Kati.Screens.Film.hairline/1` for the measurement.
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: MishkaSeparator.separator(color: Palette.hairline(), thickness: 1, render: :box)
@@ -644,7 +644,7 @@ defmodule Kati.Screens.Lists do
       </Column>
       """
     else
-      ~MOB"<Spacer size={0} />"
+      ~MOB"<Box width={0} height={0} fill_width={false} />"
     end
   end
 
@@ -752,7 +752,7 @@ defmodule Kati.Screens.Lists do
   end
 
   @doc false
-  def blank, do: ~MOB"<Spacer size={0} />"
+  def blank, do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc false
   @impl true
@@ -804,7 +804,7 @@ defmodule Kati.Screens.Lists do
     """
   end
 
-  def waiting(_quiet), do: ~MOB"<Spacer size={0} />"
+  def waiting(_quiet), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc false
   @spec add_list(map()) :: map()

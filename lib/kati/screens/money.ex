@@ -128,7 +128,7 @@ defmodule Kati.Screens.Money do
   def expenses_band(assigns) do
     case Map.get(assigns, :months) || Kati.Screens.Money.live_months() do
       [] ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       months ->
         ~MOB"""
@@ -211,7 +211,7 @@ defmodule Kati.Screens.Money do
   screen 23's card, and the drawing's `Up £4.00 since March` is only ever the
   board's own.
   """
-  def change_row(%{m: %{change_lead: nil}}), do: ~MOB"<Spacer size={0} />"
+  def change_row(%{m: %{change_lead: nil}}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def change_row(assigns) do
     ~MOB"""

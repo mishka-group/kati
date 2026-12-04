@@ -188,7 +188,7 @@ defmodule Kati.Screens.Attribution do
   the eye can tell which is which without being told.
   """
   @spec gloss(String.t() | nil) :: map()
-  def gloss(nil), do: ~MOB"<Spacer size={0} />"
+  def gloss(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def gloss(sentence) do
     assigns = %{sentence: sentence}
@@ -329,7 +329,7 @@ defmodule Kati.Screens.Attribution do
   end
 
   @doc false
-  def licence_tag(nil), do: ~MOB"<Spacer size={0} />"
+  def licence_tag(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def licence_tag(label) do
     assigns = %{label: label}
@@ -443,7 +443,7 @@ defmodule Kati.Screens.Attribution do
       </Column>
       """
     else
-      ~MOB"<Spacer size={0} />"
+      ~MOB"<Box width={0} height={0} fill_width={false} />"
     end
   end
 

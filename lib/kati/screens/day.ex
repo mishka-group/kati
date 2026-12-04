@@ -322,7 +322,7 @@ defmodule Kati.Screens.Day do
   """
   @spec all_day_block([map()], [atom()]) :: map()
   def all_day_block(rows, open \\ [])
-  def all_day_block([], _open), do: ~MOB"<Spacer size={0} />"
+  def all_day_block([], _open), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def all_day_block(rows, open) do
     {episodes, rest} = Enum.split_with(rows, &episode?/1)
@@ -330,7 +330,7 @@ defmodule Kati.Screens.Day do
     {group, rest} =
       if length(episodes) >= Layout.collapse_at(),
         do: {all_day_group(episodes, open), all_day_rows(rest)},
-        else: {~MOB"<Spacer size={0} />", Kati.Screens.MonthGrid.day_rows(rows)}
+        else: {~MOB"<Box width={0} height={0} fill_width={false} />", Kati.Screens.MonthGrid.day_rows(rows)}
 
     ~MOB"""
     <Column fill_width={true} padding_top={18}>
@@ -357,7 +357,7 @@ defmodule Kati.Screens.Day do
 
   defp episode?(row), do: Map.get(row, :tracked_kind) == :series and is_binary(row[:tracked_id])
 
-  defp all_day_rows([]), do: ~MOB"<Spacer size={0} />"
+  defp all_day_rows([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   defp all_day_rows(rows) do
     ~MOB"""
@@ -712,7 +712,7 @@ defmodule Kati.Screens.Day do
     """
   end
 
-  def clash_label(_), do: ~MOB"<Spacer size={0} />"
+  def clash_label(_), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   The time column.
@@ -952,7 +952,7 @@ defmodule Kati.Screens.Day do
   # with its tick, not with a second sentence — so an absent meta draws nothing
   # rather than an empty line and the gap above it.
   @doc false
-  def card_meta(meta, _gap) when meta in [nil, ""], do: ~MOB"<Spacer size={0} />"
+  def card_meta(meta, _gap) when meta in [nil, ""], do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def card_meta(meta, gap) do
     ~MOB"""
@@ -1005,7 +1005,7 @@ defmodule Kati.Screens.Day do
       </Row>
       """
     else
-      ~MOB"<Spacer size={0} />"
+      ~MOB"<Box width={0} height={0} fill_width={false} />"
     end
   end
 
@@ -1032,7 +1032,7 @@ defmodule Kati.Screens.Day do
     end
   end
 
-  def leading_poster(_event), do: ~MOB"<Spacer size={0} />"
+  def leading_poster(_event), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   The grouped card — three episodes on one line, with their posters fanned.
@@ -1129,7 +1129,7 @@ defmodule Kati.Screens.Day do
   is 13pt taller than the drawing.
   """
   @spec group_members([map()], boolean()) :: map()
-  def group_members(_members, false), do: ~MOB"<Spacer size={0} />"
+  def group_members(_members, false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def group_members(members, true) do
     ~MOB"""
@@ -1189,7 +1189,7 @@ defmodule Kati.Screens.Day do
   end
 
   @doc false
-  def member_meta(meta) when meta in [nil, ""], do: ~MOB"<Spacer size={0} />"
+  def member_meta(meta) when meta in [nil, ""], do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def member_meta(meta) do
     ~MOB"""
@@ -1227,7 +1227,7 @@ defmodule Kati.Screens.Day do
     """
   end
 
-  def member_time(_member), do: ~MOB"<Spacer size={0} />"
+  def member_time(_member), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   The header's `density_medium` disc — Mishka's Action Icon, now that it can
@@ -1407,13 +1407,13 @@ defmodule Kati.Screens.Day do
     """
   end
 
-  def leading_state(_), do: ~MOB"<Spacer size={0} />"
+  def leading_state(_), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # In a Row, so it sits AFTER the text. As a sibling of the Column inside the
   # Box it stacked on top of it instead — the green check landed across the
   # middle of "Morning run".
   @doc false
-  def state_icon(%{todo: true}), do: ~MOB"<Spacer size={0} />"
+  def state_icon(%{todo: true}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def state_icon(%{done: true}) do
     ~MOB"""
@@ -1424,7 +1424,7 @@ defmodule Kati.Screens.Day do
     """
   end
 
-  def state_icon(_), do: ~MOB"<Spacer size={0} />"
+  def state_icon(_), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   # A show that drops a whole season is one member carrying many episodes, so
   # "3 episodes" would undercount a day of three binge drops.

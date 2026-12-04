@@ -578,7 +578,7 @@ defmodule Kati.Screens.Stats do
   The drawn year rises, so board 07 is unchanged.
   """
   @spec change_pill(map()) :: map()
-  def change_pill(%{change: nil}), do: ~MOB"<Spacer size={0} />"
+  def change_pill(%{change: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def change_pill(year) do
     assigns = %{
@@ -812,7 +812,7 @@ defmodule Kati.Screens.Stats do
   def hours_label(minutes), do: gettext("%{n}h", n: Kati.Locale.number(div(minutes, 60)))
 
   @doc false
-  def year_charts(nil), do: ~MOB"<Spacer size={0} />"
+  def year_charts(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def year_charts(dash) do
     ~MOB"""
@@ -1006,7 +1006,7 @@ defmodule Kati.Screens.Stats do
   @doc """
   The titles watched most this year, with how many times.
   """
-  def top_titles([]), do: ~MOB"<Spacer size={0} />"
+  def top_titles([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def top_titles(top) do
     most = top |> Enum.map(&elem(&1, 1)) |> Enum.max(fn -> 1 end)
@@ -1480,7 +1480,7 @@ defmodule Kati.Screens.Stats do
   # and `Nutrition` have no resource to count, and `entries_line/1` gives them
   # **Not set up** rather than the drawing's figures.
   @doc false
-  def row_sub(%{sub: nil}), do: ~MOB"<Spacer size={0} />"
+  def row_sub(%{sub: nil}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def row_sub(row) do
     ~MOB"""
@@ -1525,7 +1525,7 @@ defmodule Kati.Screens.Stats do
   # `<Box fill_width height={1} background={color}>`, which is the node this
   # screen drew by hand, so every pixel row carries the full colour again.
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def hairline(true),
     do: MishkaSeparator.separator(color: Palette.hairline(), thickness: 1, render: :box)
@@ -1630,7 +1630,7 @@ defmodule Kati.Screens.Stats do
   # invented out of the absence of one, on the row whose whole job is to report
   # what the user thought. `Kati.Media.Watch.rating` is nullable by design.
   @doc false
-  def stars(n) when n <= 0, do: ~MOB"<Spacer size={0} />"
+  def stars(n) when n <= 0, do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def stars(n) do
     ~MOB"""

@@ -219,7 +219,7 @@ defmodule Kati.Screens.Discover do
   does — face, case, tracking and size.
   """
   @spec tune_panel(map(), boolean()) :: map()
-  def tune_panel(_feed, false), do: ~MOB"<Spacer size={0} />"
+  def tune_panel(_feed, false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def tune_panel(feed, true) do
     assigns = %{
@@ -444,7 +444,7 @@ defmodule Kati.Screens.Discover do
   the shelf at all. `nil` draws nothing.
   """
   @spec filter_disc(map() | nil) :: map()
-  def filter_disc(nil), do: ~MOB"<Spacer size={0} />"
+  def filter_disc(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def filter_disc(choice) do
     assigns = %{on?: Kati.Discover.Filters.narrowed?(choice)}
@@ -551,7 +551,7 @@ defmodule Kati.Screens.Discover do
   A refused add, said out loud, in the band screen 155 uses for it.
   """
   @spec add_error(String.t() | nil) :: map()
-  def add_error(nil), do: ~MOB"<Spacer size={0} />"
+  def add_error(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def add_error(message) do
     assigns = %{message: message}
@@ -584,7 +584,7 @@ defmodule Kati.Screens.Discover do
         gettext("Checking what goes with what you last watched.")
       )
 
-  def picks_or_not(%{picks_error: :no_api_key}), do: ~MOB"<Spacer size={0} />"
+  def picks_or_not(%{picks_error: :no_api_key}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def picks_or_not(%{picks_error: reason}) when not is_nil(reason),
     do:
@@ -791,7 +791,7 @@ defmodule Kati.Screens.Discover do
   result is on another screen, so the control says so where it was pressed.
   """
   @spec added_mark(boolean()) :: map()
-  def added_mark(false), do: ~MOB"<Spacer size={0} />"
+  def added_mark(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def added_mark(true) do
     ~MOB"""
@@ -815,7 +815,7 @@ defmodule Kati.Screens.Discover do
   def poster(seed) do
     case Kati.Design.Images.poster(seed) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       src ->
         ~MOB"""

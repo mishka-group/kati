@@ -437,7 +437,7 @@ defmodule Kati.Screens.MealReminders do
     """
   end
 
-  def preview_actions(_notification), do: ~MOB"<Spacer size={0} />"
+  def preview_actions(_notification), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc false
   def action_gap, do: ~MOB"<Spacer size={7} />"

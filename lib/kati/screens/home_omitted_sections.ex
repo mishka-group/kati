@@ -249,7 +249,7 @@ defmodule Kati.Screens.HomeOmittedSections do
   end
 
   @doc false
-  def line(nil), do: ~MOB"<Spacer size={0} />"
+  def line(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def line(text) do
     assigns = %{text: text}

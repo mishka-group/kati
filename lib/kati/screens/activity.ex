@@ -861,7 +861,7 @@ defmodule Kati.Screens.Activity do
   # empty rating card was exactly this bug. Material Symbols `star` at the
   # line's own size and colour is the same mark in a font that carries it.
   @doc false
-  def stars(nil), do: ~MOB"<Spacer size={0} />"
+  def stars(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def stars(count) do
     star = Kati.UI.symbol("star", size: 11, color: Palette.ink_soft(), fill: true)
@@ -944,11 +944,11 @@ defmodule Kati.Screens.Activity do
   end
 
   @doc false
-  def row_gap(false), do: ~MOB"<Spacer size={0} />"
+  def row_gap(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   def row_gap(true), do: ~MOB"<Spacer size={12} />"
 
   @doc false
-  def hairline(false), do: ~MOB"<Spacer size={0} />"
+  def hairline(false), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
   # `MishkaSeparator` rather than a hand-rolled Box, and `render: :box` rather
   # than the component's `:divider` default.
   #

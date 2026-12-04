@@ -690,7 +690,7 @@ defmodule Kati.Screens.MyServices do
   The price, for a paid service only: a free one has nothing to add up.
   """
   @spec price_field(atom(), String.t(), non_neg_integer()) :: map()
-  def price_field(:free_with_ads, _value, _epoch), do: ~MOB"<Spacer size={0} />"
+  def price_field(:free_with_ads, _value, _epoch), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def price_field(_kind, value, epoch) do
     assigns = %{value: value, epoch: epoch, on_change: {self(), :service_price}}
@@ -847,7 +847,7 @@ defmodule Kati.Screens.MyServices do
   A zero spacer when there is nothing to say.
   """
   @spec card_notice({:error | :ok, String.t()} | nil) :: map()
-  def card_notice(nil), do: ~MOB"<Spacer size={0} />"
+  def card_notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def card_notice({level, message}) do
     assigns = %{
@@ -881,7 +881,7 @@ defmodule Kati.Screens.MyServices do
   """
   @spec free_band([map()], map()) :: map()
   def free_band(free, page \\ %{})
-  def free_band([], _page), do: ~MOB"<Spacer size={0} />"
+  def free_band([], _page), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def free_band(free, page) do
     assigns = %{group: Kati.Screens.MyServices.service_group(free, false, page)}
@@ -1377,7 +1377,7 @@ defmodule Kati.Screens.MyServices do
   end
 
   @doc false
-  def total_trailing(nil), do: ~MOB"<Spacer size={0} />"
+  def total_trailing(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def total_trailing(total) do
     assigns = %{total: total}

@@ -1390,7 +1390,7 @@ defmodule Kati.Screens.Sync do
   renders it.
   """
   @spec notice(String.t() | nil) :: term()
-  def notice(nil), do: ~MOB"<Spacer size={0} />"
+  def notice(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def notice(message), do: Kati.Screens.Sync.footnote("info", message)
 
@@ -1821,7 +1821,7 @@ defmodule Kati.Screens.Sync do
   end
 
   @doc false
-  def group([]), do: ~MOB"<Spacer size={0} />"
+  def group([]), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def group(body) do
     ~MOB"""

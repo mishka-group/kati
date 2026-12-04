@@ -722,7 +722,7 @@ defmodule Kati.Screens.MoneyDay do
   # fixture's, and whether it can be set in DM Mono is a question about the
   # string rather than about the reader.
   @doc false
-  def amount(nil), do: ~MOB"<Spacer size={0} />"
+  def amount(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def amount(text) do
     assigns = %{text: text, face: Kati.Locale.mono_face(text)}
@@ -733,7 +733,7 @@ defmodule Kati.Screens.MoneyDay do
   end
 
   @doc false
-  def chevron(nil), do: ~MOB"<Spacer size={0} />"
+  def chevron(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def chevron(icon) do
     assigns = %{icon: icon}

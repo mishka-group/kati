@@ -1509,7 +1509,7 @@ defmodule Kati.Screens.AddTitle do
   end
 
   @doc false
-  def card_body(nil), do: ~MOB"<Spacer size={0} />"
+  def card_body(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def card_body(body) do
     assigns = %{body: body}
@@ -1598,7 +1598,7 @@ defmodule Kati.Screens.AddTitle do
   @doc false
   def by_hand(query \\ "") do
     case Kati.Screens.AddTitle.by_hand_label(query) do
-      nil -> ~MOB"<Spacer size={0} />"
+      nil -> ~MOB"<Box width={0} height={0} fill_width={false} />"
       label -> Kati.Screens.AddTitle.by_hand_row(label)
     end
   end

@@ -383,7 +383,7 @@ defmodule Kati.Screens.Pushed do
   @spec back_pill(String.t() | nil) :: map()
   def back_pill(nil) do
     import Mob.Sigil
-    ~MOB"<Spacer size={0} />"
+    ~MOB"<Box width={0} height={0} fill_width={false} />"
   end
 
   def back_pill(label) do

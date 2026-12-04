@@ -811,7 +811,7 @@ defmodule Kati.Screens.Backup do
   not a report. An empty database says so in a sentence instead, because an
   empty export is a real, restorable, empty file and not an error.
   """
-  def preview_card(nil), do: ~MOB"<Spacer size={0} />"
+  def preview_card(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def preview_card(preview) do
     filled = Enum.reject(preview.rows, fn {_table, count} -> count == 0 end)
@@ -905,7 +905,7 @@ defmodule Kati.Screens.Backup do
   end
 
   @doc false
-  def empty_line(0), do: ~MOB"<Spacer size={0} />"
+  def empty_line(0), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def empty_line(count) do
     # `ngettext/4` rather than the `if` that picked between two suffixes: the
@@ -950,7 +950,7 @@ defmodule Kati.Screens.Backup do
   block makes the same argument at the level of whole sections; this is that
   argument at the level of one column, with a real count behind it.
   """
-  def dropped_line(dropped) when map_size(dropped) == 0, do: ~MOB"<Spacer size={0} />"
+  def dropped_line(dropped) when map_size(dropped) == 0, do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def dropped_line(dropped) do
     # `calendar_accounts.credentials_ref` is a column PATH, not a noun, so it
@@ -1001,7 +1001,7 @@ defmodule Kati.Screens.Backup do
   container in `surface_raised`, which is the card colour, so a field inside a
   card would be a card-coloured box on a card-coloured card.
   """
-  def passphrase_field(%{encrypt?: false}), do: ~MOB"<Spacer size={0} />"
+  def passphrase_field(%{encrypt?: false}), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def passphrase_field(s) do
     Kati.Screens.Backup.field(
@@ -1034,7 +1034,7 @@ defmodule Kati.Screens.Backup do
   `{:dismissed, …}` is reported as *the sheet closed and the system did not say
   what happened*, never as success.
   """
-  def export_actions_card(nil), do: ~MOB"<Spacer size={0} />"
+  def export_actions_card(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def export_actions_card(preview) do
     Kati.Screens.Backup.card(Kati.Screens.Backup.export_actions(preview))
@@ -1152,7 +1152,7 @@ defmodule Kati.Screens.Backup do
   # ── Notices ─────────────────────────────────────────────────────────────────
 
   @doc "The last thing Save did, in one card — dismissible, and gone when `nil`."
-  def notice_block(nil), do: ~MOB"<Spacer size={0} />"
+  def notice_block(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def notice_block(notice) do
     tint = Kati.Screens.Backup.tint(notice.tone)
@@ -1217,7 +1217,7 @@ defmodule Kati.Screens.Backup do
   # page whose content is never the reader's own language, and asking the
   # reader would have set a Latin filename in Vazirmatn.
   @doc false
-  def notice_meta(nil), do: ~MOB"<Spacer size={0} />"
+  def notice_meta(nil), do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   def notice_meta(text) do
     ~MOB"""

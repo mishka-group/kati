@@ -283,7 +283,7 @@ defmodule Kati.Screens.ImportRecognised do
   def mismatch_band(job) do
     case Map.get(job, :mismatch) do
       nil ->
-        ~MOB"<Spacer size={0} />"
+        ~MOB"<Box width={0} height={0} fill_width={false} />"
 
       {looks_like, different_kind?} ->
         Kati.Screens.ImportRecognised.notice(
@@ -568,7 +568,7 @@ defmodule Kati.Screens.ImportRecognised do
   end
 
   @doc false
-  def blank, do: ~MOB"<Spacer size={0} />"
+  def blank, do: ~MOB"<Box width={0} height={0} fill_width={false} />"
 
   @doc """
   Red when Kati refused the file, gold when it merely disagrees with the tile.

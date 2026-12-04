@@ -387,9 +387,9 @@ defmodule Kati.DiscoverFiltersTest do
 
       # And over a drawing there is no live choice, so there is no disc.
       assert Kati.Screens.Discover.filter_disc(nil) == %{
-               type: :spacer,
+               type: :box,
                children: [],
-               props: %{size: 0}
+               props: %{width: 0, height: 0, fill_width: false}
              }
     end
   end

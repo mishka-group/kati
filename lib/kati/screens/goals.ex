@@ -310,7 +310,7 @@ defmodule Kati.Screens.Goals do
       </Column>
       """
     else
-      ~MOB"<Spacer size={0} />"
+      ~MOB"<Box width={0} height={0} fill_width={false} />"
     end
   end
 
