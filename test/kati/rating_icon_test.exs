@@ -15,8 +15,14 @@ defmodule Kati.RatingIconTest do
     |> find_all(:text)
     |> Enum.filter(&(&1.props[:text] == glyph))
     |> case do
-      [] -> flunk("no star glyph drawn")
-      faces -> assert Enum.any?(faces, &(&1.props[:font_family] == "symbols_filled"))
+      [] ->
+        flunk("no star glyph drawn")
+
+      faces ->
+        assert Enum.any?(
+                 faces,
+                 &((&1.props[:font] || &1.props[:font_family]) == "symbols_filled")
+               )
     end
   end
 
