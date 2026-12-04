@@ -1,5 +1,11 @@
 defmodule Kati.Components.MishkaBarChart do
   @moduledoc """
+
+  ## Copied from `mishka_chelekom`
+
+  The code is `MishkaMob.Components.MishkaBarChart` with the namespace rewritten and
+  nothing else changed, so it can be diffed against its origin and a fix can
+  travel back.
   Native Mob port of Mishka Chelekom's **headless Bar Chart** — rows of data
   drawn as bars against one shared scale, horizontally or as columns.
 
@@ -9,13 +15,6 @@ defmodule Kati.Components.MishkaBarChart do
   reading beside the next. This draws the collection once — the scale in one
   place, the rhythm in one place, the tap in one place — and leaves every colour,
   size and word to the caller.
-
-  ## Copied from `mishka_chelekom`
-
-  The code is `MishkaMob.Components.MishkaBarChart` with the namespace rewritten
-  and nothing else changed, so it can be diffed against its origin and a fix can
-  travel back. It is here for the two bar charts Kati drew by hand: the Stats
-  breakdown and the dark artist chart.
 
   ## The rows are data
 
@@ -103,9 +102,10 @@ defmodule Kati.Components.MishkaBarChart do
   `color` beside them, because each row's fill is its own.
 
   The bands are drawn as bands, not blended: a fade is this with enough stops
-  to read as one. They stack from the start of the bar — leftwards in a
-  horizontal bar, upwards in a column — and the bar's `corner_radius` clips
-  them, so a pill bar of four bands is still a pill.
+  to read as one. The first colour sits at the start of the bar — the left of
+  a horizontal bar, the bottom of a column — and the bar's `corner_radius`
+  clips them, so a pill bar of four bands is still a pill. A band with a share
+  of zero or less is left out.
 
   ## What it does not do
 
@@ -237,6 +237,8 @@ defmodule Kati.Components.MishkaBarChart do
       0xFF808080
   """
   @spec scale_color([{number(), term()}], number(), :steps | :fade) :: term()
+  def scale_color(stops, fraction, mode \\ :steps)
+
   def scale_color([_single] = stops, _fraction, _mode), do: elem(hd(stops), 1)
 
   def scale_color(stops, fraction, mode) do
@@ -395,11 +397,11 @@ defmodule Kati.Components.MishkaBarChart do
         text_size={@size}
         text_color={@color}
         font_weight={@weight}
-        font_family={@font}
+        font={@font}
         max_lines={1}
       />
       """
-      |> drop_unset(:font_family, assigns.font)
+      |> drop_unset(:font, assigns.font)
 
     width_box(text, assigns.width)
   end
@@ -437,12 +439,12 @@ defmodule Kati.Components.MishkaBarChart do
           text_size={@size}
           text_color={@color}
           font_weight={@weight}
-          font_family={@font}
+          font={@font}
           text_align="right"
           max_lines={1}
         />
         """
-        |> drop_unset(:font_family, assigns.font)
+        |> drop_unset(:font, assigns.font)
 
       [gap_node(setting(props, :value_gap, 8)), width_box(text, assigns.width)]
     else
@@ -520,12 +522,12 @@ defmodule Kati.Components.MishkaBarChart do
         text_size={@size}
         text_color={@color}
         font_weight={@weight}
-        font_family={@font}
+        font={@font}
         text_align="center"
         max_lines={1}
       />
       """
-      |> drop_unset(:font_family, assigns.font)
+      |> drop_unset(:font, assigns.font)
       |> then(&[&1, gap_node(setting(props, :value_gap, 3))])
     else
       []
@@ -585,21 +587,28 @@ defmodule Kati.Components.MishkaBarChart do
       font: Map.get(props, :label_font)
     }
 
-    ~MOB"""
-    <Column fill_width={true} align="center">
-      <Spacer size={6} />
+    text =
+      ~MOB"""
       <Text
         text={@label}
         text_size={@size}
         text_color={@color}
         font_weight={@weight}
-        font_family={@font}
+        font={@font}
         text_align="center"
         max_lines={1}
       />
+      """
+      |> drop_unset(:font, assigns.font)
+
+    assigns = %{text: text}
+
+    ~MOB"""
+    <Column fill_width={true} align="center">
+      <Spacer size={6} />
+      {@text}
     </Column>
     """
-    |> drop_unset(:font_family, assigns.font)
   end
 
   # ── Shared ──────────────────────────────────────────────────────────────────
@@ -640,8 +649,10 @@ defmodule Kati.Components.MishkaBarChart do
   end
 
   # A column's bands stack from the baseline up, so the first colour is at the
-  # bottom. Each height is arithmetic on the declared plot height, which is what
-  # keeps it identical on both platforms.
+  # bottom: a Column lays out top-down, so the bands go in last-first. Each
+  # height is arithmetic on the declared plot height, which is what keeps it
+  # identical on both platforms. A list with no band that has a share falls back
+  # to the flat fill, as a horizontal bar does.
   defp column_fill(filled, color, nil, radius) do
     assigns = %{filled: filled, color: color, radius: radius}
 
@@ -650,12 +661,19 @@ defmodule Kati.Components.MishkaBarChart do
     """
   end
 
-  defp column_fill(filled, _color, bands, radius) do
-    bands = normalise_bands(bands)
-    heights = Enum.map(bands, fn {share, band} -> {round(filled * share), band} end)
+  defp column_fill(filled, color, bands, radius) do
+    case normalise_bands(bands) do
+      [] -> column_fill(filled, color, nil, radius)
+      bands -> banded_fill(filled, bands, radius)
+    end
+  end
 
+  defp banded_fill(filled, bands, radius) do
     cells =
-      Enum.map(heights, fn {height, band} ->
+      filled
+      |> band_heights(bands)
+      |> Enum.reverse()
+      |> Enum.map(fn {height, band} ->
         assigns = %{height: height, color: band}
 
         ~MOB(<Box fill_width={true} height={@height} background={@color} />)
@@ -670,12 +688,28 @@ defmodule Kati.Components.MishkaBarChart do
     """
   end
 
+  # Each band ends where the running share, rounded, puts it, so the heights
+  # always add up to exactly `filled`: rounding each band on its own can leave a
+  # point of track showing under the bands, or push them past the plot.
+  defp band_heights(filled, bands) do
+    {heights, _edge} =
+      Enum.map_reduce(bands, {0.0, 0}, fn {share, band}, {running, edge} ->
+        running = running + share
+        next = round(filled * running)
+        {{next - edge, band}, {running, next}}
+      end)
+
+    heights
+  end
+
   defp normalise_bands(bands) do
     pairs =
-      Enum.map(bands, fn
+      bands
+      |> Enum.map(fn
         {share, color} when is_number(share) -> {share, color}
         color -> {1, color}
       end)
+      |> Enum.filter(fn {share, _color} -> share > 0 end)
 
     total = pairs |> Enum.map(&elem(&1, 0)) |> Enum.sum()
     if total <= 0, do: [], else: Enum.map(pairs, fn {share, color} -> {share / total, color} end)
@@ -750,8 +784,8 @@ defmodule Kati.Components.MishkaBarChart do
   end
 
   # A prop left unset is omitted rather than sent as nil: a present-but-nil
-  # `font_family` makes the bridge resolve the fallback face, which draws the
-  # string at a different weight from the same string in a screen's own Text.
+  # `font` makes the bridge resolve the fallback face, which draws the string at
+  # a different weight from the same string in a screen's own Text.
   defp drop_unset(node, _key, value) when not is_nil(value), do: node
   defp drop_unset(node, key, _value), do: %{node | props: Map.delete(node.props, key)}
 

@@ -1,5 +1,11 @@
 defmodule Kati.Components.MishkaProgress do
   @moduledoc """
+
+  ## Copied from `mishka_chelekom`
+
+  The code is `MishkaMob.Components.MishkaProgress` with the namespace rewritten and
+  nothing else changed, so it can be diffed against its origin and a fix can
+  travel back.
   Native Mob port of Mishka Chelekom's **headless Progress** — a determinate or
   indeterminate progress bar, optionally labelled and showing its own readout.
 
@@ -8,13 +14,6 @@ defmodule Kati.Components.MishkaProgress do
   the bar follows platform metrics. `render={:box}` draws the bar out of `Box`
   nodes instead, for a design that specifies its own — see "Material's bar is
   Material's bar" below.
-
-  ## Copied from `mishka_chelekom`
-
-  The code is `MishkaMob.Components.MishkaProgress` with the namespace rewritten
-  and nothing else changed, so it can be diffed against its origin and a fix can
-  travel back. It arrived with the first drawn rails Kati needed; the segments
-  prop is the one addition since, and it travelled upstream with this copy.
 
   ## Range translation
 
@@ -39,7 +38,7 @@ defmodule Kati.Components.MishkaProgress do
   | `show_value` | boolean | `false` | Render a readout beside the label. |
   | `value_text` | string | `nil` | Overrides the readout (default is a rounded percentage). |
   | `color` | color token / ARGB int | platform default (`:primary`) | Indicator colour. In `render={:box}` it fills the bar. |
-  | `segments` | list of colours / `{share, colour}` | unset | Splits the **filled** part into bands, first colour at the start of the bar. `:box` only. |
+  | `segments` | list of colours / `{share, colour}` | unset | Splits the **filled** part into bands, first colour at the start of the bar; a band with a share of zero or less is left out. `:box` only. |
   | `height` | number | platform default (~4); `4` under `render={:box}` | Bar thickness. |
   | `render` | `:progress` `:box` | `:progress` | Which primitive draws the bar — Material's indicator, or a track `Box` with a fill `Box` in it. See "Material's bar is Material's bar" below. |
   | `width` | number | `nil` | Bar width in dp/pt. `nil` fills the parent, as before. Honoured in both modes on Android; on iOS only by `:box` (see "Platform note"). |
@@ -439,12 +438,16 @@ defmodule Kati.Components.MishkaProgress do
     end
   end
 
+  # A share of zero or less is dropped: a fluid bar sends each share as a Compose
+  # `weight`, and Compose rejects a weight that isn't positive.
   defp normalise_segments(list) do
     pairs =
-      Enum.map(list, fn
+      list
+      |> Enum.map(fn
         {share, color} when is_number(share) -> {share, color}
         color -> {1, color}
       end)
+      |> Enum.filter(fn {share, _color} -> share > 0 end)
 
     total = pairs |> Enum.map(&elem(&1, 0)) |> Enum.sum()
     if total <= 0, do: nil, else: Enum.map(pairs, fn {share, color} -> {share / total, color} end)
@@ -454,8 +457,8 @@ defmodule Kati.Components.MishkaProgress do
   defp remainder(fraction), do: ~MOB(<Spacer weight={1 - fraction} />)
 
   # A prop left unset is omitted rather than sent as nil: a present-but-nil
-  # `font_family` already made the bridge resolve the fallback face, so a nil is
-  # never a safe thing to put on a node.
+  # `font` already made the bridge resolve the fallback face, so a nil is never
+  # a safe thing to put on a node.
   defp drop_unset(node, _key, value) when not is_nil(value), do: node
   defp drop_unset(node, key, _value), do: %{node | props: Map.delete(node.props, key)}
 

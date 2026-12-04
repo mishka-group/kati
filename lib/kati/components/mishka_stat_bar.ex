@@ -1,5 +1,11 @@
 defmodule Kati.Components.MishkaStatBar do
   @moduledoc """
+
+  ## Copied from `mishka_chelekom`
+
+  The code is `MishkaMob.Components.MishkaStatBar` with the namespace rewritten and
+  nothing else changed, so it can be diffed against its origin and a fix can
+  travel back.
   Native Mob port of Mishka Chelekom's **headless Stat Bar** — a labelled
   measurement: a name, a figure, and a bar showing that figure against a scale.
 
@@ -20,13 +26,6 @@ defmodule Kati.Components.MishkaStatBar do
   Nothing is coloured or sized unless the caller says so: no default
   background, no palette token, no type scale beyond plain numbers. Kati passes
   its own card fill, ink and mono face; a web-styled app passes its own.
-
-  ## Copied from `mishka_chelekom`
-
-  The code is `MishkaMob.Components.MishkaStatBar` with the namespace rewritten
-  and nothing else changed, so it can be diffed against its origin and a fix can
-  travel back. It is here for the Stats screen's *Watched most* list, which is
-  the same row with a rank in front of the name.
 
   ## Props
 
@@ -105,7 +104,7 @@ defmodule Kati.Components.MishkaStatBar do
       <Row fill_width={true} align="center">
         {row}
       </Row>
-      <Spacer size={setting(props, :gap, 8)} />
+      {gap_node(setting(props, :gap, 8))}
       {bar}
     </Column>
     """
@@ -159,11 +158,11 @@ defmodule Kati.Components.MishkaStatBar do
         text_size={@size}
         text_color={@color}
         font_weight={@weight}
-        font_family={@family}
+        font={@family}
         max_lines={1}
       />
       """
-      |> drop_unset(:font_family, assigns.family),
+      |> drop_unset(:font, assigns.family),
       gap_node(setting(props, :leading_gap, 10))
     ]
   end
@@ -190,12 +189,12 @@ defmodule Kati.Components.MishkaStatBar do
         text={@value}
         text_size={@size}
         text_color={@color}
-        font_family={@family}
+        font={@family}
         font_weight={@weight}
         max_lines={1}
       />
       """
-      |> drop_unset(:font_family, family)
+      |> drop_unset(:font, family)
 
     # The flex lives on a Box, not on the Text: a `weight` prop on a Text is read
     # by the parent Row, and iOS has no layout weight at all, so a Text-weighted
@@ -226,8 +225,9 @@ defmodule Kati.Components.MishkaStatBar do
 
   defp between_nodes(props, _flex), do: [gap_node(setting(props, :label_gap, 8))]
 
-  defp gap_node(0), do: []
-  defp gap_node(size) when is_number(size), do: [spacer(size)]
+  # A gap is a sized Spacer or nothing: a Spacer with no positive size is
+  # flexible on iOS and takes the free space, while Android draws it at zero.
+  defp gap_node(size) when is_number(size) and size > 0, do: [spacer(size)]
   defp gap_node(_size), do: []
 
   defp spacer(size) do
