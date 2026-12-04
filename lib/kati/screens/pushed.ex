@@ -387,7 +387,6 @@ defmodule Kati.Screens.Pushed do
   end
 
   def back_pill(label) do
-    import Mob.Sigil
     tap = {self(), :back}
     # The card colour, not the 90%-opaque chrome fill: the drawings paint this
     # pill solid and give it the same lift as every other floating control.
@@ -399,7 +398,7 @@ defmodule Kati.Screens.Pushed do
     # markup that resolves through `:on_surface` follows the installed theme
     # regardless. Asking the installed theme keeps one frame internally
     # consistent; `Kati.Theme.mode/0` is the mount-time question.
-    assigns = %{label: label, tap: tap, chrome: Kati.Theme.card(Kati.Theme.Palette.mode())}
+    chrome = Kati.Theme.card(Kati.Theme.Palette.mode())
 
     # A Row, not a Box, and this was wrong on ~30 screens.
     #
@@ -411,30 +410,24 @@ defmodule Kati.Screens.Pushed do
     #
     # The outer Row keeps the pill left and leaves the rest of the width free,
     # so a screen's own trailing disc is untouched.
-    ~MOB"""
-    <Row fill_width={true} padding_left={21} padding_right={21} padding_top={64}>
-      <Row
-        height={44}
-        background={@chrome}
-        corner_radius={22}
-        shadow={Kati.Theme.shadow_button()}
-        padding_left={13}
-        padding_right={16}
-        align="center"
-        on_tap={@tap}
-      >
-        {Kati.UI.symbol(Kati.Screens.Pushed.back_glyph(), size: 17)}
-        <Spacer size={6} />
-        <Text
-          text={@label}
-          text_size={13.5}
-          font_weight="semibold"
-          letter_spacing={-0.01}
-          text_color={:on_surface}
-        />
-      </Row>
-      <Spacer weight={1.0} />
-    </Row>
-    """
+    Kati.Components.MishkaBackPill.back_pill(%{
+      label: label,
+      on_tap: tap,
+      glyph: Kati.Icons.glyph!(Kati.Screens.Pushed.back_glyph()),
+      icon_size: 17,
+      icon_font: "symbols",
+      label_size: 13.5,
+      label_weight: :semibold,
+      label_tracking: -0.01,
+      label_color: :on_surface,
+      height: 44,
+      corner_radius: 22,
+      background: chrome,
+      shadow: Kati.Theme.shadow_button(),
+      padding_left: 13,
+      padding_right: 16,
+      top: 64,
+      edge: 21
+    })
   end
 end

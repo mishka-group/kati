@@ -80,9 +80,12 @@ defmodule Kati.UI do
     color = Keyword.get(opts, :color) || Palette.ink()
     family = if Keyword.get(opts, :fill, false), do: "symbols_filled", else: "symbols"
 
-    ~MOB"""
-    <Text text={glyph} font_family={family} text_size={size} text_color={color} max_lines={1} />
-    """
+    Kati.Components.MishkaIcon.icon(%{
+      icon: glyph,
+      size: size,
+      color: color,
+      font_family: family
+    })
   end
 
   @doc """
