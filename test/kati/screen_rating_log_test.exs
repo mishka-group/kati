@@ -139,8 +139,8 @@ defmodule Kati.ScreenRatingLogTest do
   defp stars(tree) do
     tree = tree |> tree() |> Mob.Composite.expand(self())
 
-    find_all(tree, :text, font_family: "symbols_filled", text_size: 26) ++
-      find_all(tree, :text, font_family: "symbols", text_size: 26)
+    find_all(tree, :text, font: "symbols_filled", text_size: 26) ++
+      find_all(tree, :text, font: "symbols", text_size: 26)
   end
 
   describe "nothing logged" do
@@ -286,7 +286,7 @@ defmodule Kati.ScreenRatingLogTest do
       assert length(stars(tree)) == 5, "an unrated log draws five stars, all of them empty"
       assert empties == [Kati.Theme.Palette.sub()], "one of them is filled in the accent"
 
-      assert find_all(tree, :text, font_family: "symbols_filled", text_size: 26) == [],
+      assert find_all(tree, :text, font: "symbols_filled", text_size: 26) == [],
              "an empty star is an outline, not a faint fill"
 
       assert drawn?(tree, "—")

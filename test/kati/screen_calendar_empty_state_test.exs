@@ -494,7 +494,7 @@ defmodule Kati.ScreenCalendarEmptyStateTest do
   # a plain substring search cannot say which node drew it.
   defp glyphs(tree) do
     for node <- find_all(tree, :text),
-        String.starts_with?(node.props[:font_family] || "", "symbols"),
+        String.starts_with?(node.props[:font] || node.props[:font_family] || "", "symbols"),
         do: node.props[:text]
   end
 

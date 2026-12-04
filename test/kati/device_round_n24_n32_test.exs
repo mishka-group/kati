@@ -355,8 +355,9 @@ defmodule Kati.DeviceRoundN24N32Test do
     stars = Enum.filter(nodes, &(Map.get(&1.props || %{}, :text) == star))
 
     %{
-      filled: Enum.count(stars, &(&1.props.font_family == "symbols_filled")),
-      outlined: Enum.count(stars, &(&1.props.font_family == "symbols")),
+      filled:
+        Enum.count(stars, &((&1.props[:font] || &1.props[:font_family]) == "symbols_filled")),
+      outlined: Enum.count(stars, &((&1.props[:font] || &1.props[:font_family]) == "symbols")),
       halves: Enum.count(nodes, &(Map.get(&1.props || %{}, :clip_width) == 0.5))
     }
   end
