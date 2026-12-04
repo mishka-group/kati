@@ -66,44 +66,53 @@ defmodule Kati.UI.Sheet do
   """
   @spec sheet(String.t(), term(), String.t() | nil, keyword()) :: map()
   def sheet(title, content, screen \\ nil, opts \\ []) do
-    assigns = %{
-      title: title,
-      content: content,
-      screen: screen,
-      # The header clears the phone's status bar. A sheet is bottom-aligned and
-      # grows upward, so a tall one — *Sort & filter* is five rows — reaches the
-      # top of the window, where its close button sat half under the system
-      # icons: tappable only if the finger hit the lower half of the circle.
-      # The design draws its own status bar inside the screens' 64pt top
-      # padding; a sheet has no such padding, so it gets the same clearance
-      # here, once, rather than in every sheet's own content.
-      top: 40,
-      # `face: "fa"` for a Persian sheet. Without it the title is left in a
-      # Latin face and Android substitutes its own Arabic one — which renders,
-      # in a typeface that is not Kati's, beside sentences that are.
-      # `Kati.PersianFontTest` is what notices.
-      face: Keyword.get(opts, :face)
-    }
+    # The header clears the phone's status bar. A sheet is bottom-aligned and
+    # grows upward, so a tall one — *Sort & filter* is five rows — reaches the
+    # top of the window, where its close button sat half under the system
+    # icons: tappable only if the finger hit the lower half of the circle.
+    # The design draws its own status bar inside the screens' 64pt top
+    # padding; a sheet has no such padding, so it gets the same clearance
+    # here, once, rather than in every sheet's own content.
+    top = 40
 
-    ~MOB"""
-    <Box
-      fill_width={true}
-      fill_height={true}
-      background={:background}
-      layout_direction={Kati.Locale.direction_prop()}
-      reduce_motion={Kati.Accessibility.motion_prop()}
-      text_scale={Kati.Accessibility.scale_prop()}
-      font_family={Kati.Locale.face_prop()}
-      accessibility_id={@screen}
-    >
-      <Box fill_width={true} fill_height={true} background={Kati.UI.Sheet.scrim()} />
-      <Box fill_width={true} fill_height={true} align="bottom">
-        <Box fill_width={true} height={40} background={Palette.paper()} />
-        {Kati.UI.Sheet.frame(@title, @content, @top, @face)}
-      </Box>
-    </Box>
-    """
+    # `face: "fa"` for a Persian sheet. Without it the title is left in a
+    # Latin face and Android substitutes its own Arabic one — which renders,
+    # in a typeface that is not Kati's, beside sentences that are.
+    # `Kati.PersianFontTest` is what notices.
+    face = Keyword.get(opts, :face)
+
+    # The frame itself is `MishkaSheet`: the scrim, the bottom-anchored paper,
+    # the close disc against its centred title and the scrolling body. Kati keeps
+    # the root Box around it, because the locale's direction and face, the
+    # motion and text-scale settings and the screen's accessibility id are the
+    # app's, not a component's.
+    Kati.Components.MishkaSheet.sheet(
+      %{
+        title: title,
+        font_family: face,
+        close: Kati.UI.Sheet.close_disc(),
+        background: Palette.paper(),
+        corner_radius: 26,
+        padding_left: 21,
+        padding_right: 21,
+        padding_top: top,
+        padding_bottom: 34,
+        title_size: 15,
+        title_weight: :bold
+      },
+      List.wrap(content)
+    )
+    |> Kati.UI.Sheet.merge_props(%{
+      layout_direction: Kati.Locale.direction_prop(),
+      reduce_motion: Kati.Accessibility.motion_prop(),
+      text_scale: Kati.Accessibility.scale_prop(),
+      font_family: Kati.Locale.face_prop(),
+      accessibility_id: screen
+    })
   end
+
+  @doc false
+  def merge_props(node, extra), do: %{node | props: Map.merge(node.props, extra)}
 
   # The sheet's own frame: the paper, the header and the body, inside a scroll.
   #
