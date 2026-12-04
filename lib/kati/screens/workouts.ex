@@ -36,23 +36,7 @@ defmodule Kati.Screens.Workouts do
         padding_top={Kati.Screens.Pushed.content_top()}
         padding_bottom={40}
       >
-        <Text
-          text={gettext("Workouts")}
-          text_size={28}
-          max_font_scale={1.6}
-          font_weight="bold"
-          text_align="start"
-          letter_spacing={Kati.Locale.tracking(-0.03)}
-          text_color={:on_surface}
-        />
-        <Spacer size={5} />
-        <Text
-          text={Kati.UI.eyebrow_label(Kati.Screens.Workouts.summary(assigns.recent))}
-          font_family={Kati.Locale.mono_face()}
-          text_size={11}
-          text_color={Palette.muted()}
-          max_lines={1}
-        />
+        {Kati.UI.page_header(gettext("Workouts"), Kati.Screens.Workouts.summary(assigns.recent))}
         <Spacer size={18} />
         <MishkaCard
           background={Palette.card()}

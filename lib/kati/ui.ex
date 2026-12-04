@@ -250,6 +250,30 @@ defmodule Kati.UI do
   end
 
   @doc """
+  A page's title block: the 28pt display title and the mono line under it.
+
+  One function so a screen says *what* the two lines are and not how they are
+  measured — `MishkaPageHeader` is the structure, and the design's numbers
+  live here once. `subtitle_size` and `gap` are the only two that vary by
+  board; everything else is the same on every page.
+  """
+  @spec page_header(String.t(), String.t() | nil, keyword()) :: map()
+  def page_header(title, subtitle, opts \\ []) do
+    Kati.Components.MishkaPageHeader.page_header(%{
+      title: title,
+      subtitle: subtitle && Kati.UI.eyebrow_label(subtitle),
+      title_size: 28,
+      title_weight: :bold,
+      title_tracking: Kati.Locale.tracking(-0.03),
+      max_font_scale: 1.6,
+      subtitle_size: Keyword.get(opts, :subtitle_size, 11),
+      subtitle_color: Palette.muted(),
+      subtitle_font: Kati.Locale.mono_face(),
+      gap: Keyword.get(opts, :gap, 5)
+    })
+  end
+
+  @doc """
   A `Text` set in the reader's own face, at the reader's own leading.
 
       Kati.UI.text("Coming up", 13.5, Palette.sub())

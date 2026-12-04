@@ -376,23 +376,7 @@ defmodule Kati.Screens.MealLibrary do
         padding_bottom={40}
       >
         {Kati.Screens.Goals.chrome()}
-        <Text
-          text={gettext("Meal library")}
-          text_size={28}
-          max_font_scale={1.6}
-          font_weight="bold"
-          text_align="start"
-          letter_spacing={Kati.Locale.tracking(-0.03)}
-          text_color={:on_surface}
-        />
-        <Spacer size={6} />
-        <Text
-          text={Kati.UI.eyebrow_label(gettext("MEALS"))}
-          font_family={Kati.Locale.mono_face()}
-          text_size={11.5}
-          text_color={Palette.muted()}
-          max_lines={1}
-        />
+        {Kati.UI.page_header(gettext("Meal library"), gettext("MEALS"), subtitle_size: 11.5, gap: 6)}
         <Spacer size={18} />
         <MishkaCard
           background={Palette.card()}

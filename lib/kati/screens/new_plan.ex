@@ -51,23 +51,7 @@ defmodule Kati.Screens.NewPlan do
         padding_top={Kati.Screens.Pushed.content_top()}
         padding_bottom={40}
       >
-        <Text
-          text={gettext("Start a plan")}
-          text_size={28}
-          max_font_scale={1.6}
-          font_weight="bold"
-          letter_spacing={Kati.Locale.tracking(-0.03)}
-          text_align="start"
-          text_color={:on_surface}
-        />
-        <Spacer size={5} />
-        <Text
-          text={Kati.UI.eyebrow_label(gettext("Meals"))}
-          font_family={Kati.Locale.mono_face()}
-          text_size={11}
-          text_color={Palette.muted()}
-          max_lines={1}
-        />
+        {Kati.UI.page_header(gettext("Start a plan"), gettext("Meals"), subtitle_size: 11, gap: 5)}
         <Spacer size={18} />
         <MishkaCard
           background={Palette.card()}

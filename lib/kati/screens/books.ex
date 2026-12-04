@@ -509,23 +509,7 @@ defmodule Kati.Screens.Books do
         padding_top={64}
         padding_bottom={132}
       >
-        <Text
-          text={gettext("Books")}
-          text_size={28}
-          max_font_scale={1.6}
-          font_weight="bold"
-          text_align="start"
-          letter_spacing={Kati.Locale.tracking(-0.03)}
-          text_color={:on_surface}
-        />
-        <Spacer size={5} />
-        <Text
-          text={Kati.UI.eyebrow_label(gettext("BOOKS"))}
-          font_family={Kati.Locale.mono_face()}
-          text_size={11}
-          text_color={Palette.muted()}
-          max_lines={1}
-        />
+        {Kati.UI.page_header(gettext("Books"), gettext("BOOKS"), subtitle_size: 11, gap: 5)}
         <Spacer size={18} />
         <MishkaCard
           background={Palette.card()}

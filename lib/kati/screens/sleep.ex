@@ -40,23 +40,7 @@ defmodule Kati.Screens.Sleep do
         padding_top={64}
         padding_bottom={40}
       >
-        <Text
-          text={gettext("Sleep")}
-          text_size={28}
-          max_font_scale={1.6}
-          font_weight="bold"
-          text_align="start"
-          letter_spacing={-0.03}
-          text_color={:on_surface}
-        />
-        <Spacer size={5} />
-        <Text
-          text={Kati.UI.eyebrow_label(Kati.Screens.Sleep.summary(assigns.nights))}
-          font_family={Kati.Locale.mono_face()}
-          text_size={11}
-          text_color={Palette.muted()}
-          max_lines={1}
-        />
+        {Kati.UI.page_header(gettext("Sleep"), Kati.Screens.Sleep.summary(assigns.nights))}
         <Spacer size={18} />
         <MishkaCard
           background={Palette.card()}
