@@ -152,6 +152,7 @@ defmodule Kati.Screens.AddMedication do
       dose: gettext("50 mcg"),
       schedule: gettext("every morning, 08:00"),
       times: ["08:00"],
+      days: [],
       instruction: gettext("before food")
     }
   end
@@ -186,6 +187,7 @@ defmodule Kati.Screens.AddMedication do
      |> Mob.Socket.assign(:dose, d.dose)
      |> Mob.Socket.assign(:schedule, d.schedule)
      |> Mob.Socket.assign(:times, d.times)
+     |> Mob.Socket.assign(:days, d.days)
      |> Mob.Socket.assign(:instruction, d.instruction)
      |> Mob.Socket.assign(:save_error, nil)}
   end
@@ -303,6 +305,7 @@ defmodule Kati.Screens.AddMedication do
       dose: assigns.dose,
       schedule: assigns.schedule,
       times: assigns.times,
+      days: assigns[:days] || [],
       instruction: assigns.instruction
     }
 
@@ -312,6 +315,7 @@ defmodule Kati.Screens.AddMedication do
       {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Dose"), Kati.Screens.AddMedication.trough(:dose, @dose, gettext("50 mcg")))}
       {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Schedule"), Kati.Screens.AddMedication.trough(:schedule, @schedule, gettext("every morning, 08:00")))}
       {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Times"), Kati.Screens.AddMedication.time_chips(@times, :add_time, "time_"))}
+      {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Days"), Kati.Screens.AddMedication.day_chips(@days))}
       {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Instruction"), Kati.Screens.AddMedication.trough(:instruction, @instruction, gettext("before food")))}
     </Column>
     """
@@ -473,6 +477,93 @@ defmodule Kati.Screens.AddMedication do
       />
     </Row>
     """
+  end
+
+  @doc """
+  The seven weekday chips, which is the structured half of the schedule.
+
+  `[]` is every day and draws every chip lit — the sentence with no days in it
+  means daily, and every row written before `days` existed meant daily too.
+  A tap is `day_<iso>` with ISO numbering (1 = Monday), the same numbering the
+  attribute stores, so the tag and the value cannot disagree.
+
+  The letter is `Kati.Locale.weekday_initial/1` of a real date rather than a
+  hand-written axis: English's are `M T W T F S S`, Persian's are `ش ی د س چ
+  پ ج`, and `Kati.Locale` already owns that mapping for the week strips.
+  """
+  @spec day_chips([integer()]) :: map()
+  def day_chips(days) when is_list(days) do
+    selected = if days == [], do: Enum.to_list(1..7), else: days
+
+    chips =
+      for iso <- 1..7 do
+        Kati.Screens.AddMedication.day_chip(iso, iso in selected)
+      end
+
+    assigns = %{chips: Enum.intersperse(chips, gap())}
+
+    ~MOB"""
+    <Row fill_width={true} align="center">
+      {@chips}
+      <Spacer weight={1.0} />
+    </Row>
+    """
+  end
+
+  @doc false
+  @spec day_chip(1..7, boolean()) :: map()
+  def day_chip(iso, on?) do
+    # 2024-01-01 is a Monday; this is the date the locale helpers name, not a
+    # fact about the prescription.
+    date = Date.add(~D[2024-01-01], iso - 1)
+
+    assigns = %{
+      label: Kati.Locale.weekday_initial(date),
+      name: Kati.Locale.weekday_name(date),
+      tap: {self(), String.to_atom("day_#{iso}")},
+      background: if(on?, do: Palette.ink_fill(), else: Palette.placeholder()),
+      ink: if(on?, do: Palette.on_ink(), else: Palette.sub())
+    }
+
+    ~MOB"""
+    <Box
+      width={34}
+      height={34}
+      corner_radius={17}
+      background={@background}
+      align="center"
+      accessibility_label={@name}
+      on_tap={@tap}
+    >
+      <Text text={@label} text_size={12.5} font_weight="semibold" text_color={@ink} max_lines={1} />
+    </Box>
+    """
+  end
+
+  @doc """
+  One day on or off, and a prescription always falls on at least one day.
+
+      iex> Kati.Screens.AddMedication.toggle_day([], 3)
+      [1, 2, 4, 5, 6, 7]
+
+      iex> Kati.Screens.AddMedication.toggle_day([2, 4], 4)
+      [2]
+
+      iex> Kati.Screens.AddMedication.toggle_day([2], 2)
+      [2]
+  """
+  @spec toggle_day([integer()], 1..7) :: [integer()]
+  def toggle_day(days, iso) when iso in 1..7 do
+    selected = if days == [], do: Enum.to_list(1..7), else: Enum.uniq(days)
+
+    if iso in selected do
+      case selected -- [iso] do
+        [] -> [iso]
+        rest -> Enum.sort(rest)
+      end
+    else
+      Enum.sort([iso | selected])
+    end
   end
 
   @doc """
@@ -791,6 +882,10 @@ defmodule Kati.Screens.AddMedication do
       "time_" <> at ->
         {:noreply, Mob.Socket.assign(socket, :times, socket.assigns.times -- [at])}
 
+      "day_" <> iso ->
+        {:noreply,
+         Mob.Socket.assign(socket, :days, toggle_day(socket.assigns.days, String.to_integer(iso)))}
+
       _other ->
         {:noreply, socket}
     end
@@ -841,6 +936,7 @@ defmodule Kati.Screens.AddMedication do
         schedule: blank_to_nil(assigns.schedule),
         instruction: blank_to_nil(assigns.instruction),
         times: assigns.times,
+        days: Enum.filter(Map.get(assigns, :days, []), &(&1 in 1..7)),
         active: true
       })
       |> Ash.create()

@@ -22,6 +22,7 @@ defmodule Kati.Health.Medication do
   guessing at — `IU` is not convertible to `mg` without knowing the substance.
   """
 
+  use Gettext, backend: Kati.Gettext
   use Ash.Resource, domain: Kati.Health, data_layer: AshSqlite.DataLayer
 
   sqlite do
@@ -41,6 +42,14 @@ defmodule Kati.Health.Medication do
 
     # The user's own sentence — see the moduledoc.
     attribute :schedule, :string, public?: true
+
+    # ISO weekdays the prescription falls on, 1 = Monday … 7 = Sunday.
+    # `[]` means every day, which is what a sentence with no days in it says
+    # and what every row written before this attribute existed meant.
+    #
+    # The sentence stays unparsed: this is a second, optional fact the reader
+    # ticks, not Kati reading `Mon, Wed, Fri` out of prose — see `due_on?/2`.
+    attribute :days, {:array, :integer}, allow_nil?: false, default: [], public?: true
 
     # The clock times a dose is due, `"08:00"` each. Structured because
     # `Kati.Notifications` arms from it; everything else about the schedule is
@@ -72,6 +81,50 @@ defmodule Kati.Health.Medication do
       filter expr(active == true)
       prepare build(sort: [name: :asc])
     end
+  end
+
+  @doc """
+  Whether the prescription falls on `day`, by its structured days.
+
+  `[]` is every day, and it is the migration's default: every row written
+  before this attribute existed meant *daily*, and a prescription that has not
+  named its days is the same prescription. A day list is a fact the reader
+  ticked on 188/189; it is never derived from `schedule`, which is the sentence
+  Kati records and does not interpret.
+
+      iex> Kati.Health.Medication.due_on?(%Kati.Health.Medication{days: [1, 3, 5]}, ~D[2026-12-07])
+      true
+
+      iex> Kati.Health.Medication.due_on?(%Kati.Health.Medication{days: [1, 3, 5]}, ~D[2026-12-08])
+      false
+
+      iex> Kati.Health.Medication.due_on?(%Kati.Health.Medication{days: []}, ~D[2026-12-08])
+      true
+  """
+  @spec due_on?(t(), Date.t()) :: boolean()
+  def due_on?(%__MODULE__{days: days}, %Date{} = day) when is_list(days) do
+    days == [] or Date.day_of_week(day) in days
+  end
+
+  def due_on?(_medication, _day), do: true
+
+  @doc """
+  The days as the reader reads them: `Every day`, or `Mon · Wed · Fri`.
+
+  Whole names in the reader's own calendar and script, because a one-letter
+  chip row is a positional axis and a sentence is not.
+  """
+  @spec days_line(t()) :: String.t()
+  def days_line(%__MODULE__{days: []}), do: gettext("Every day")
+
+  def days_line(%__MODULE__{days: days}) when is_list(days) do
+    # 2024-01-01 is a Monday, so this maps ISO 1..7 onto real dates the
+    # locale helpers can name.
+    days
+    |> Enum.sort()
+    |> Enum.map_join(" · ", fn iso ->
+      Kati.Locale.weekday_name(Date.add(~D[2024-01-01], iso - 1))
+    end)
   end
 
   @doc "The row's second line: `50 mcg · every morning, 08:00`."

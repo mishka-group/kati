@@ -196,7 +196,9 @@ defmodule Kati.Screens.MedicationDetail do
       schedule: row.schedule || "",
       instruction: row.instruction || "",
       times: row.times,
+      days: row.days,
       active: row.active,
+      days_line: Medication.days_line(row),
       schedule_line: Medication.schedule_line(row),
       dose_line: Medication.dose_line(row),
       subtitle: subtitle(row),
@@ -425,6 +427,7 @@ defmodule Kati.Screens.MedicationDetail do
         {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Dose"), Kati.Screens.AddMedication.trough(:dose, @m.dose, gettext("50 mcg")))}
         {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Schedule"), Kati.Screens.AddMedication.trough(:schedule, @m.schedule, gettext("every morning, 08:00")))}
         {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Times"), Kati.Screens.AddMedication.time_chips(@m.times, :add_time, "time_"))}
+        {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Days"), Kati.Screens.AddMedication.day_chips(@m.days))}
         {Kati.Screens.AddMedication.labelled(pgettext("medication field", "Instruction"), Kati.Screens.AddMedication.trough(:instruction, @m.instruction, gettext("before food")))}
       </Column>
       <Spacer size={22} />
@@ -993,6 +996,10 @@ defmodule Kati.Screens.MedicationDetail do
     case Atom.to_string(tag) do
       "time_" <> at ->
         {:noreply, write(socket, %{times: socket.assigns.medication.times -- [at]})}
+
+      "day_" <> iso ->
+        days = AddMedication.toggle_day(socket.assigns.medication.days, String.to_integer(iso))
+        {:noreply, write(socket, %{days: days})}
 
       _other ->
         {:noreply, socket}

@@ -51,6 +51,11 @@ defmodule Kati.Backup.Upgrade do
     * **21 -> 22** — `habits` and `habit_ticks` joined with screen 22. Two
       members; a version-21 archive has neither table, and supplies them empty.
 
+    * **22 -> 23** — `health_medications` gained `days`, the weekdays a
+      prescription falls on (#102). Nothing moves: a version-22 row lacks the
+      key and takes the attribute default `[]`, every day, which is what every
+      medication written before the column existed meant.
+
     * **9 -> 10** — `recipes` gained `bookmarked`, which is what screen 45's
       bookmark disc writes. Nothing moves, for the reason the step below it
       gives in full: a version-9 archive has every member a version-10 app
@@ -152,7 +157,12 @@ defmodule Kati.Backup.Upgrade do
       # `habits` and `habit_ticks` joined with screen 22. Nothing moves for an
       # older file: a version-21 archive recorded no habits because the app had
       # no table to record them in, so both members are supplied as empty.
-      {21, 22, &add_habits/1}
+      {21, 22, &add_habits/1},
+      # `health_medications` gained `days`: the weekdays a prescription falls
+      # on (#102). Nothing moves — a version-22 row lacks the key, and the
+      # attribute default `[]` means every day, which is exactly what a
+      # medication written before the column existed meant.
+      {22, 23, &unchanged/1}
     ]
 
   @doc """

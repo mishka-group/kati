@@ -124,7 +124,9 @@ defmodule Kati.Backup.Catalog do
   #     reminder, which is what every event was on that device.
   #   * **21** — `tracked_titles` gained `watch_on`: the service a title is
   #     watched on. A version-20 row takes `NULL`, a title nobody placed.
-  @schema_version 22
+  #   * **22** — `health_medications` gained `days`: the weekdays a prescription
+  #     falls on. A version-21 row takes `[]`, every day — see `due_on?/2`.
+  @schema_version 23
 
   # Every domain whose resources must be classified. Not read from
   # `:ash_domains`: that key is host-only config and is `nil` on a phone

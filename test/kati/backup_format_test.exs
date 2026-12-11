@@ -74,7 +74,10 @@ defmodule Kati.BackupFormatTest do
         # `"08:00"` each. Arrived with screen 112 and needs no codec change:
         # the array encoder already recurses on its element type, and a string
         # is the simplest element there is.
-        {:array, Ash.Type.String}
+        {:array, Ash.Type.String},
+        # `Kati.Health.Medication.days` — ISO weekdays 1..7 (#102). Same
+        # recursion; an integer element needs nothing the codec lacks.
+        {:array, Ash.Type.Integer}
       ]
 
       assert used -- known == []
@@ -297,7 +300,7 @@ defmodule Kati.BackupFormatTest do
 
   describe "the steps Kati ships" do
     test "the chain is unbroken from every version that has ever been written" do
-      assert Catalog.schema_version() == 22
+      assert Catalog.schema_version() == 23
 
       froms = Enum.map(Upgrade.steps(), fn {from, _to, _fun} -> from end)
       tos = Enum.map(Upgrade.steps(), fn {_from, to, _fun} -> to end)

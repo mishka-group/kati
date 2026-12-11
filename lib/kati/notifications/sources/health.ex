@@ -60,7 +60,7 @@ defmodule Kati.Notifications.Sources.Health do
   def candidates(medications, %Date{} = day, opts \\ []) when is_list(medications) do
     zone = Keyword.get(opts, :zone) || Kati.Time.device_zone()
 
-    Enum.concat(untimed(medications), timed(medications, day, zone))
+    Enum.concat(untimed(medications, day), timed(medications, day, zone))
   end
 
   @doc "The medications still being taken, or `[]` when the store cannot answer."
@@ -92,8 +92,9 @@ defmodule Kati.Notifications.Sources.Health do
 
   # A medication with a schedule but no parsed time. Suppressed rather than
   # absent — see the moduledoc on `:no_times`.
-  defp untimed(medications) do
-    for %Medication{times: []} = medication <- medications do
+  defp untimed(medications, day) do
+    for %Medication{times: []} = medication <- medications,
+        Medication.due_on?(medication, day) do
       Candidate.suppressed(Candidate.id(["dose", medication.id]), :health, :no_times,
         title: medication.name,
         meta: %{medication_id: medication.id}
@@ -103,6 +104,7 @@ defmodule Kati.Notifications.Sources.Health do
 
   defp timed(medications, day, zone) do
     medications
+    |> Enum.filter(&Medication.due_on?(&1, day))
     |> Enum.flat_map(fn medication ->
       Enum.map(medication.times, &{&1, medication})
     end)

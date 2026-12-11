@@ -236,6 +236,7 @@ defmodule Kati.Health.Dose do
   def derive(medications, %Date{} = day) when is_list(medications) do
     rows =
       for medication <- medications,
+          Kati.Health.Medication.due_on?(medication, day),
           at <- Enum.uniq(medication.times),
           clock?(at) do
         # `struct/2` rather than `%__MODULE__{}`. Ash defines a resource's
